@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Query Form | Corestack Technologies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #EDF0F4;
+    --panel: #FFFFFF;
+    --ink: #14213D;
+    --muted: #5A6878;
+    --line: #CDD5DF;
+    --field: rgba(247, 249, 251, 0.82);
+    --sw: #4C5BD4;   /* Software   */
+    --hw: #C47A12;   /* Hardware   */
+    --nw: #0E8C7F;   /* Networking */
+    --danger: #B42318;
+    --ok: #067647;
+    --accent: var(--ink);
+    --wm-opacity: 0.07;
+    --wm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='240' viewBox='0 0 380 240'%3E%3Cg transform='rotate(-28 190 120)' fill='%2314213D' font-family='Arial,Helvetica,sans-serif' font-weight='700' text-anchor='middle'%3E%3Ctext x='190' y='116' font-size='21' letter-spacing='5'%3ECORESTACK%3C/text%3E%3Ctext x='190' y='138' font-size='11' letter-spacing='6.5'%3ETECHNOLOGIES%3C/text%3E%3C/g%3E%3C/svg%3E");
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0E1420;
+      --panel: #151D2B;
+      --ink: #E4EAF2;
+      --muted: #98A6B8;
+      --line: #2C384C;
+      --field: rgba(17, 24, 39, 0.78);
+      --sw: #8E99F3;
+      --hw: #E3A548;
+      --nw: #3FC1B2;
+      --danger: #F97066;
+      --ok: #47CD89;
+      --wm-opacity: 0.05;
+      --wm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='240' viewBox='0 0 380 240'%3E%3Cg transform='rotate(-28 190 120)' fill='%23FFFFFF' font-family='Arial,Helvetica,sans-serif' font-weight='700' text-anchor='middle'%3E%3Ctext x='190' y='116' font-size='21' letter-spacing='5'%3ECORESTACK%3C/text%3E%3Ctext x='190' y='138' font-size='11' letter-spacing='6.5'%3ETECHNOLOGIES%3C/text%3E%3C/g%3E%3C/svg%3E");
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Archivo", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- Watermark (sits over the whole page, never blocks clicks) ---------- */
+  .watermark {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    user-select: none;
+    background-image: var(--wm);
+    background-repeat: repeat;
+    background-size: 380px 240px;
+    opacity: var(--wm-opacity);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: min(100% - 32px, 780px);
+    margin: 0 auto;
+    padding: 36px 0 48px;
+  }
+
+  /* ---------- Masthead ---------- */
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .mark { width: 44px; height: 44px; flex: none; }
+  .mark .m1 { fill: var(--sw); }
+  .mark .m2 { fill: var(--hw); }
+  .mark .m3 { fill: var(--nw); }
+  .brand-name {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+    font-weight: 800;
+    font-stretch: 120%;
+    font-size: 1.3rem;
+    letter-spacing: 0.01em;
+  }
+  .brand-name small {
+    font-size: 0.72rem;
+    font-weight: 500;
+    font-stretch: 112%;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .intro { margin: 34px 0 22px; max-width: 60ch; }
+  .intro h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.9rem, 5vw, 2.6rem);
+    line-height: 1.08;
+    font-weight: 800;
+    font-stretch: 116%;
+    letter-spacing: -0.01em;
+  }
+  .intro p { margin: 0; color: var(--muted); font-size: 1.02rem; }
+
+  /* ---------- Panel ---------- */
+  .panel {
+    position: relative;
+    overflow: hidden;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: clamp(20px, 4.5vw, 40px);
+    box-shadow: 0 22px 44px -30px rgba(20, 33, 61, 0.45);
+  }
+  .panel[data-cat="software"]   { --accent: var(--sw); }
+  .panel[data-cat="hardware"]   { --accent: var(--hw); }
+  .panel[data-cat="networking"] { --accent: var(--nw); }
+
+  .emblem {
+    position: absolute;
+    right: -60px;
+    bottom: -70px;
+    width: 360px;
+    height: 360px;
+    color: var(--ink);
+    opacity: 0.045;
+    pointer-events: none;
+    z-index: 0;
+  }
+  form, .done { position: relative; z-index: 1; }
+
+  .req-note { margin: 0 0 22px; font-size: 0.85rem; color: var(--muted); }
+  .req { color: var(--danger); }
+
+  .block + .block { border-top: 1px solid var(--line); margin-top: 30px; padding-top: 28px; }
+  .block h2 {
+    margin: 0 0 16px;
+    font-size: 1.14rem;
+    font-weight: 700;
+    font-stretch: 110%;
+  }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 18px; }
+  .span-2 { grid-column: 1 / -1; }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .block > .field + .field, .grid + .field, .stack-wrap + .grid, .grid + .seg-group, .field + .seg-group { margin-top: 18px; }
+
+  label, legend { font-size: 0.9rem; font-weight: 600; }
+  .opt { font-weight: 400; color: var(--muted); }
+
+  input[type="text"], input[type="email"], input[type="tel"], select, textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--field);
+    border: 1.5px solid var(--line);
+    border-radius: 7px;
+    padding: 11px 12px;
+    transition: border-color 0.15s ease;
+  }
+  textarea { min-height: 150px; resize: vertical; line-height: 1.55; }
+  select:disabled { color: var(--muted); cursor: not-allowed; }
+  input::placeholder, textarea::placeholder { color: var(--muted); opacity: 0.8; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+  }
+  [aria-invalid="true"] { border-color: var(--danger) !important; }
+
+  .error { margin: 0; font-size: 0.84rem; color: var(--danger); }
+  .error:empty { display: none; }
+  .hint { margin: 0; font-size: 0.84rem; color: var(--muted); }
+  .count { align-self: flex-end; font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  .vh {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* ---------- Category picker: the "stack" ---------- */
+  .stack { display: grid; gap: 12px; }
+  .layer {
+    --c: var(--sw);
+    position: relative;
+    display: grid;
+    grid-template-columns: 46px 1fr 24px;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px 14px 20px;
+    background: var(--field);
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    box-shadow: 0 5px 0 var(--line);
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
+  }
+  .layer[data-cat="software"]   { --c: var(--sw); margin-inline: 36px; }
+  .layer[data-cat="hardware"]   { --c: var(--hw); margin-inline: 18px; }
+  .layer[data-cat="networking"] { --c: var(--nw); }
+  .layer::before {
+    content: "";
+    position: absolute;
+    left: -1.5px; top: -1.5px; bottom: -1.5px;
+    width: 6px;
+    border-radius: 10px 0 0 10px;
+    background: var(--c);
+  }
+  .layer:hover { border-color: var(--c); }
+  .layer.is-selected {
+    border-color: var(--c);
+    background: var(--panel);
+    background: color-mix(in srgb, var(--c) 9%, var(--panel));
+    box-shadow: 0 5px 0 var(--c);
+    transform: translateY(-3px);
+  }
+  .stack.has-choice .layer:not(.is-selected) { opacity: 0.7; }
+  .layer:has(input:focus-visible) { outline: 2px solid var(--c); outline-offset: 3px; }
+
+  .layer-icon {
+    width: 46px; height: 46px;
+    display: grid; place-items: center;
+    border-radius: 9px;
+    color: var(--c);
+    background: rgba(127, 127, 127, 0.1);
+    background: color-mix(in srgb, var(--c) 14%, transparent);
+  }
+  .layer-icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .layer-text { display: flex; flex-direction: column; min-width: 0; }
+  .layer-text strong { font-size: 1.06rem; font-weight: 700; font-stretch: 112%; }
+  .layer-text span { font-size: 0.86rem; color: var(--muted); }
+
+  .tick {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line);
+    display: grid; place-items: center;
+  }
+  .tick svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+  .layer.is-selected .tick { background: var(--c); border-color: var(--c); }
+  .layer.is-selected .tick svg { opacity: 1; }
+  @media (prefers-color-scheme: dark) { .tick svg { stroke: #0E1420; } }
+
+  .stack-wrap .error { margin-top: 10px; }
+
+  /* ---------- Segmented choices (priority, contact) ---------- */
+  .seg-group { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .seg-group legend { padding: 0; margin-bottom: 8px; }
+  .seg {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--field);
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .seg.three { grid-template-columns: repeat(3, 1fr); }
+  .seg label {
+    position: relative;
+    padding: 10px 6px;
+    text-align: center;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    border-left: 1.5px solid var(--line);
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .seg label:first-child { border-left: 0; }
+  .seg input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .seg label.is-selected { background: var(--ink); color: var(--panel); }
+  .seg label.is-selected[data-v="High"] { background: var(--hw); color: #fff; }
+  .seg label.is-selected[data-v="Critical"] { background: var(--danger); color: #fff; }
+  .seg label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: -4px; }
+
+  .two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+
+  /* ---------- Consent + actions ---------- */
+  .consent { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 22px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; cursor: pointer; }
+  .check input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--ink); flex: none; }
+  .consent .error { margin: 6px 0 0 28px; }
+
+  .actions { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    font-stretch: 106%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 26px;
+    border-radius: 8px;
+    border: 1.5px solid var(--ink);
+    background: var(--ink);
+    color: var(--panel);
+    cursor: pointer;
+    transition: filter 0.15s ease;
+  }
+  .btn:hover { filter: brightness(1.15); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .btn.ghost { background: transparent; color: var(--ink); }
+  .btn:disabled { opacity: 0.7; cursor: progress; }
+  .spinner {
+    display: none;
+    width: 16px; height: 16px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  .btn.is-busy .spinner { display: inline-block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .alert {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--danger);
+    border-radius: 8px;
+    color: var(--danger);
+    background: var(--panel);
+    background: color-mix(in srgb, var(--danger) 8%, var(--panel));
+    font-size: 0.93rem;
+  }
+
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  /* ---------- Success ---------- */
+  .done:focus { outline: none; }
+  .done-mark {
+    width: 52px; height: 52px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--ok); color: #fff;
+  }
+  .done-mark svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  @media (prefers-color-scheme: dark) { .done-mark { color: #0E1420; } }
+  .done h2 { margin: 18px 0 6px; font-size: 1.7rem; font-weight: 800; font-stretch: 116%; }
+  .done > p { margin: 0; color: var(--muted); }
+  .ticket {
+    display: inline-block;
+    margin: 18px 0 22px;
+    padding: 12px 18px;
+    border: 1.5px dashed var(--accent);
+    border-radius: 10px;
+    font-size: clamp(1.5rem, 5vw, 2.1rem);
+    font-weight: 800;
+    font-stretch: 115%;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    user-select: all;
+  }
+  .summary { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; margin: 0; }
+  .summary div { min-width: 0; }
+  .summary dt { font-size: 0.8rem; color: var(--muted); }
+  .summary dd { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+  .done-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .foot { margin-top: 22px; font-size: 0.82rem; color: var(--muted); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 640px) {
+    .page { padding-top: 24px; }
+    .grid, .two-up, .summary { grid-template-columns: 1fr; }
+    .layer[data-cat="software"] { margin-inline: 14px; }
+    .layer[data-cat="hardware"] { margin-inline: 7px; }
+    .layer { grid-template-columns: 40px 1fr 22px; gap: 12px; padding: 12px 12px 12px 16px; }
+    .layer-icon { width: 40px; height: 40px; }
+    .seg label { font-size: 0.84rem; padding: 10px 2px; }
+    .actions .btn, .done-actions .btn { width: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+    .layer.is-selected { transform: none; }
+    .spinner { animation-duration: 2s; }
+  }
+
+  /* ---------- Print (acknowledgement keeps the watermark) ---------- */
+  @media print {
+    :root { color-scheme: light; }
+    body { background: #fff; }
+    .page { width: 100%; padding: 0; }
+    .panel { box-shadow: none; }
+    .done-actions, .intro p { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="watermark" aria-hidden="true"></div>
+
+<div class="page">
+  <header class="brand">
+    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+      <path class="m1" d="M24 4 42 12 24 20 6 12Z"/>
+      <path class="m2" d="M6 18.5 24 26.5 42 18.5V23.5L24 31.5 6 23.5Z"/>
+      <path class="m3" d="M6 30 24 38 42 30V35L24 43 6 35Z"/>
+    </svg>
+    <span class="brand-name">Corestack<small>Technologies</small></span>
+  </header>
+
+  <section class="intro">
+    <h1>Raise a support query</h1>
+    <p>Tell us what’s not working. You’ll get a ticket ID to quote whenever you follow up with our support team.</p>
+  </section>
+
+  <main class="panel" id="panel">
+    <svg class="emblem" viewBox="0 0 48 48" aria-hidden="true" fill="currentColor">
+      <path d="M24 4 42 12 24 20 6 12Z"/>
+      <path d="M6 18.5 24 26.5 42 18.5V23.5L24 31.5 6 23.5Z"/>
+      <path d="M6 30 24 38 42 30V35L24 43 6 35Z"/>
+    </svg>
+
+    <form id="queryForm" novalidate>
+      <p class="req-note">Fields marked <span class="req">*</span> are required.</p>
+
+      <!-- Your details -->
+      <section class="block">
+        <h2>Your details</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="fullName">Full name <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="fullName" name="fullName" autocomplete="name" maxlength="100" aria-describedby="err-fullName">
+            <p class="error" id="err-fullName" data-for="fullName"></p>
+          </div>
+          <div class="field">
+            <label for="company">Company or organisation <span class="opt">(optional)</span></label>
+            <input type="text" id="company" name="company" autocomplete="organization" maxlength="150">
+          </div>
+          <div class="field">
+            <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" maxlength="150" placeholder="name@example.com" aria-describedby="err-email">
+            <p class="error" id="err-email" data-for="email"></p>
+          </div>
+          <div class="field">
+            <label for="phone">Phone <span class="req" aria-hidden="true">*</span></label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="+91 98765 43210" aria-describedby="err-phone">
+            <p class="error" id="err-phone" data-for="phone"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category -->
+      <section class="block">
+        <h2 id="catHeading">What is the query about? <span class="req" aria-hidden="true">*</span></h2>
+        <div class="stack-wrap">
+          <div class="stack" id="stack" role="radiogroup" aria-labelledby="catHeading" data-group="category" aria-describedby="err-category">
+            <label class="layer" data-cat="software">
+              <input class="vh" type="radio" name="category" value="Software">
+              <span class="layer-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18"/><path d="m10 12-2 2 2 2"/><path d="m14 12 2 2-2 2"/></svg></span>
+              <span class="layer-text"><strong>Software</strong><span>Applications, operating systems, licences, updates and errors</span></span>
+              <span class="tick"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span>
+            </label>
+            <label class="layer" data-cat="hardware">
+              <input class="vh" type="radio" name="category" value="Hardware">
+              <span class="layer-icon"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span>
+              <span class="layer-text"><strong>Hardware</strong><span>Computers, laptops, printers, servers and peripherals</span></span>
+              <span class="tick"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span>
+            </label>
+            <label class="layer" data-cat="networking">
+              <input class="vh" type="radio" name="category" value="Networking">
+              <span class="layer-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2v4.3M12 11.5l-5.6 5.8M12 11.5l5.6 5.8"/></svg></span>
+              <span class="layer-text"><strong>Networking</strong><span>Internet, Wi-Fi, routers, switches, firewalls and VPN</span></span>
+              <span class="tick"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span>
+            </label>
+          </div>
+          <p class="error" id="err-category" data-for="category"></p>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="issueType">Issue type <span class="req" aria-hidden="true">*</span></label>
+            <select id="issueType" name="issueType" aria-describedby="err-issueType"></select>
+            <p class="error" id="err-issueType" data-for="issueType"></p>
+          </div>
+          <div class="field">
+            <label for="product">Product, device or version <span class="opt">(optional)</span></label>
+            <input type="text" id="product" name="product" maxlength="150" placeholder="Model name, software version">
+          </div>
+        </div>
+
+        <fieldset class="seg-group">
+          <legend>Priority <span class="req" aria-hidden="true">*</span></legend>
+          <div class="seg" data-group="priority">
+            <label data-v="Low"><input type="radio" name="priority" value="Low">Low</label>
+            <label data-v="Medium"><input type="radio" name="priority" value="Medium" checked>Medium</label>
+            <label data-v="High"><input type="radio" name="priority" value="High">High</label>
+            <label data-v="Critical"><input type="radio" name="priority" value="Critical">Critical</label>
+          </div>
+          <p class="hint" id="prioHint" aria-live="polite"></p>
+          <p class="error" id="err-priority" data-for="priority"></p>
+        </fieldset>
+      </section>
+
+      <!-- Describe -->
+      <section class="block">
+        <h2>Describe the issue</h2>
+        <div class="field">
+          <label for="subject">Subject <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="subject" name="subject" maxlength="150" placeholder="One line that sums up the problem" aria-describedby="err-subject">
+          <p class="error" id="err-subject" data-for="subject"></p>
+        </div>
+        <div class="field">
+          <label for="description">Details <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="description" name="description" maxlength="2000" placeholder="What happened, when it started, any error message you saw, and what you’ve already tried." aria-describedby="err-description descCount"></textarea>
+          <span class="count" id="descCount">0 / 2000</span>
+          <p class="error" id="err-description" data-for="description"></p>
+        </div>
+
+        <fieldset class="seg-group">
+          <legend>Contact me by</legend>
+          <div class="seg three" data-group="contactPref">
+            <label data-v="Phone"><input type="radio" name="contactPref" value="Phone">Phone</label>
+            <label data-v="Email"><input type="radio" name="contactPref" value="Email" checked>Email</label>
+            <label data-v="WhatsApp"><input type="radio" name="contactPref" value="WhatsApp">WhatsApp</label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- Honeypot: hidden from people, catches spam bots -->
+      <div class="hp" aria-hidden="true">
+        <label for="website">Leave this empty</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="consent">
+        <label class="check">
+          <input type="checkbox" id="consent" name="consent" aria-describedby="err-consent">
+          <span>I agree to be contacted about this query using the details above. <span class="req" aria-hidden="true">*</span></span>
+        </label>
+        <p class="error" id="err-consent" data-for="consent"></p>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn" id="submitBtn">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="btn-label">Submit query</span>
+        </button>
+      </div>
+
+      <div class="alert" id="formAlert" role="alert" hidden></div>
+    </form>
+
+    <!-- Success -->
+    <section class="done" id="done" hidden tabindex="-1" aria-live="polite">
+      <div class="done-mark"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></div>
+      <h2>Query submitted</h2>
+      <p>Quote this ticket ID whenever you follow up with our support team.</p>
+      <div class="ticket" id="ticketId"></div>
+      <dl class="summary">
+        <div><dt>Name</dt><dd id="sName"></dd></div>
+        <div><dt>Submitted on</dt><dd id="sTime"></dd></div>
+        <div><dt>Category</dt><dd id="sCat"></dd></div>
+        <div><dt>Issue type</dt><dd id="sIssue"></dd></div>
+        <div><dt>Priority</dt><dd id="sPrio"></dd></div>
+        <div><dt>We’ll contact you by</dt><dd id="sContact"></dd></div>
+        <div style="grid-column: 1 / -1"><dt>Subject</dt><dd id="sSubject"></dd></div>
+      </dl>
+      <div class="done-actions">
+        <button type="button" class="btn" id="againBtn">Raise another query</button>
+        <button type="button" class="btn ghost" id="printBtn">Print acknowledgement</button>
+      </div>
+    </section>
+  </main>
+
+  <p class="foot">© <span id="yr"></span> Corestack Technologies. Your details are used only to respond to this query.</p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+   * Only needed if you host this page OUTSIDE Apps Script (for example
+   * on your own website). Paste the Web App URL that ends in /exec.
+   * Leave it empty when the page is served by the Apps Script web app.
+   * ------------------------------------------------------------------ */
+  var SCRIPT_URL = '';
+
+  var ISSUE_TYPES = {
+    Software: [
+      'Installation or setup', 'Licence or activation', 'Error, crash or bug',
+      'Update or upgrade', 'Slow performance', 'Email or Office apps',
+      'Virus or malware', 'Data backup or recovery', 'Other'
+    ],
+    Hardware: [
+      'Desktop or laptop', 'Printer or scanner', 'Server or storage',
+      'Monitor or display', 'Keyboard, mouse or peripherals', 'UPS or power',
+      'Repair or replacement', 'New purchase or quotation', 'Other'
+    ],
+    Networking: [
+      'Internet down or slow', 'Wi-Fi or wireless', 'Router or switch',
+      'LAN cabling', 'Firewall or security', 'VPN or remote access',
+      'IP address or DNS', 'CCTV or IP camera', 'Other'
+    ]
+  };
+
+  var PRODUCT_HINTS = {
+    Software: 'e.g. Windows 11, Tally Prime 4.1, MS Office 2021',
+    Hardware: 'e.g. HP LaserJet M1005, Dell Latitude 5420',
+    Networking: 'e.g. TP-Link Archer C6, Cisco SG350 switch'
+  };
+
+  var PRIORITY_HINTS = {
+    Low: 'A question or a minor inconvenience.',
+    Medium: 'Work is affected, but there’s a workaround.',
+    High: 'Work is blocked for a person or a team.',
+    Critical: 'Business-wide outage or a security incident.'
+  };
+
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var MAX_DESC = 2000;
+
+  var form     = document.getElementById('queryForm');
+  var panel    = document.getElementById('panel');
+  var stack    = document.getElementById('stack');
+  var issueSel = document.getElementById('issueType');
+  var product  = document.getElementById('product');
+  var desc     = document.getElementById('description');
+  var counter  = document.getElementById('descCount');
+  var prioHint = document.getElementById('prioHint');
+  var alertBox = document.getElementById('formAlert');
+  var btn      = document.getElementById('submitBtn');
+  var btnLabel = btn.querySelector('.btn-label');
+  var done     = document.getElementById('done');
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* ---------- UI helpers ---------- */
+  function fillIssueTypes(cat) {
+    issueSel.innerHTML = '';
+    var first = new Option(cat ? 'Select issue type' : 'Choose a category above first', '');
+    first.disabled = true;
+    first.selected = true;
+    issueSel.add(first);
+    (ISSUE_TYPES[cat] || []).forEach(function (t) { issueSel.add(new Option(t, t)); });
+    issueSel.disabled = !cat;
+    product.placeholder = PRODUCT_HINTS[cat] || 'Model name, software version';
+  }
+
+  function syncChoice(group) {
+    var labels = form.querySelectorAll('[data-group="' + group + '"] label');
+    Array.prototype.forEach.call(labels, function (l) {
+      var input = l.querySelector('input');
+      l.classList.toggle('is-selected', !!(input && input.checked));
+    });
+  }
+
+  function setCategory(cat) {
+    fillIssueTypes(cat);
+    stack.classList.toggle('has-choice', !!cat);
+    if (cat) panel.setAttribute('data-cat', cat.toLowerCase());
+    else panel.removeAttribute('data-cat');
+    syncChoice('category');
+  }
+
+  function updateCount() { counter.textContent = desc.value.length + ' / ' + MAX_DESC; }
+
+  function errorTarget(name) {
+    var group = form.querySelector('[data-group="' + name + '"]');
+    if (group) return group;
+    var el = form.elements[name];
+    return (el && el.setAttribute) ? el : null;
+  }
+
+  function setError(name, msg) {
+    var p = form.querySelector('.error[data-for="' + name + '"]');
+    if (p) p.textContent = msg;
+    var t = errorTarget(name);
+    if (t) t.setAttribute('aria-invalid', 'true');
+  }
+
+  function clearError(name) {
+    var p = form.querySelector('.error[data-for="' + name + '"]');
+    if (p) p.textContent = '';
+    var t = errorTarget(name);
+    if (t) t.removeAttribute('aria-invalid');
+  }
+
+  function clearAllErrors() {
+    Array.prototype.forEach.call(form.querySelectorAll('.error[data-for]'), function (p) {
+      clearError(p.getAttribute('data-for'));
+    });
+  }
+
+  function focusField(name) {
+    var el = form.elements[name];
+    if (!el) return;
+    if (el.length && !el.tagName) el = el[0];   // radio group
+    el.focus();
+    var box = el.closest('.field, .stack-wrap, .seg-group, .consent') || el;
+    box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+
+  function showAlert(msg) { alertBox.textContent = msg; alertBox.hidden = false; }
+  function hideAlert() { alertBox.hidden = true; alertBox.textContent = ''; }
+
+  function setBusy(on) {
+    btn.disabled = on;
+    btn.classList.toggle('is-busy', on);
+    btnLabel.textContent = on ? 'Submitting…' : 'Submit query';
+  }
+
+  /* ---------- Data ---------- */
+  function collect() {
+    var f = form.elements;
+    return {
+      fullName: f.fullName.value.trim(),
+      company: f.company.value.trim(),
+      email: f.email.value.trim(),
+      phone: f.phone.value.trim(),
+      category: f.category.value || '',
+      issueType: issueSel.disabled ? '' : issueSel.value,
+      priority: f.priority.value || '',
+      product: f.product.value.trim(),
+      subject: f.subject.value.trim(),
+      description: f.description.value.trim(),
+      contactPref: f.contactPref.value || 'Email',
+      consent: f.consent.checked ? 'Yes' : '',
+      website: f.website.value
+    };
+  }
+
+  function validate(d) {
+    var e = {};
+    if (d.fullName.length < 2) e.fullName = 'Enter your full name.';
+    if (!EMAIL_RE.test(d.email)) e.email = 'Enter a valid email address, like name@example.com.';
+    var digits = d.phone.replace(/\D/g, '');
+    if (digits.length < 10 || digits.length > 15) e.phone = 'Enter a phone number with 10 to 15 digits.';
+    else if (/[^\d+\-\s()]/.test(d.phone)) e.phone = 'Use only digits, spaces, + or -.';
+    if (!d.category) e.category = 'Choose Software, Hardware or Networking.';
+    if (d.category && !d.issueType) e.issueType = 'Select the type of issue.';
+    if (!d.priority) e.priority = 'Choose a priority.';
+    if (d.subject.length < 4) e.subject = 'Add a short subject (at least 4 characters).';
+    if (d.description.length < 15) e.description = 'Describe the issue in at least 15 characters.';
+    if (!d.consent) e.consent = 'Tick this box so our team can contact you.';
+    return e;
+  }
+
+  function send(data) {
+    if (window.google && google.script && google.script.run) {
+      return new Promise(function (resolve, reject) {
+        google.script.run
+          .withSuccessHandler(resolve)
+          .withFailureHandler(reject)
+          .submitQuery(data);
+      });
+    }
+    if (!SCRIPT_URL) {
+      return Promise.reject(new Error('This form isn’t connected to Google Sheets yet. Set SCRIPT_URL in the page script.'));
+    }
+    return fetch(SCRIPT_URL, { method: 'POST', body: new URLSearchParams(data) })
+      .then(function (r) {
+        if (!r.ok) throw new Error('The server responded with status ' + r.status + '.');
+        return r.json();
+      });
+  }
+
+  function showDone(ticketId, d) {
+    document.getElementById('ticketId').textContent = ticketId || 'Received';
+    document.getElementById('sName').textContent = d.fullName;
+    document.getElementById('sTime').textContent = new Date().toLocaleString(undefined, {
+      day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+    });
+    document.getElementById('sCat').textContent = d.category;
+    document.getElementById('sIssue').textContent = d.issueType;
+    document.getElementById('sPrio').textContent = d.priority;
+    document.getElementById('sContact').textContent = d.contactPref;
+    document.getElementById('sSubject').textContent = d.subject;
+    form.hidden = true;
+    done.hidden = false;
+    window.scrollTo(0, 0);
+    done.focus();
+  }
+
+  function resetForm() {
+    form.reset();
+    clearAllErrors();
+    hideAlert();
+    setCategory('');
+    syncChoice('priority');
+    syncChoice('contactPref');
+    prioHint.textContent = PRIORITY_HINTS.Medium;
+    updateCount();
+    done.hidden = true;
+    form.hidden = false;
+    window.scrollTo(0, 0);
+    form.elements.fullName.focus();
+  }
+
+  /* ---------- Events ---------- */
+  form.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.name === 'category') setCategory(t.value);
+    if (t.name === 'priority') { prioHint.textContent = PRIORITY_HINTS[t.value] || ''; syncChoice('priority'); }
+    if (t.name === 'contactPref') syncChoice('contactPref');
+    if (t.name) clearError(t.name);
+  });
+
+  form.addEventListener('input', function (e) {
+    if (e.target === desc) updateCount();
+    if (e.target.name) clearError(e.target.name);
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    hideAlert();
+    clearAllErrors();
+
+    var data = collect();
+    var errors = validate(data);
+    var keys = Object.keys(errors);
+    if (keys.length) {
+      keys.forEach(function (k) { setError(k, errors[k]); });
+      showAlert(keys.length === 1
+        ? 'One field needs attention before you can submit.'
+        : keys.length + ' fields need attention before you can submit.');
+      focusField(keys[0]);
+      return;
+    }
+
+    setBusy(true);
+    send(data)
+      .then(function (res) {
+        if (!res || !res.ok) throw new Error((res && res.message) || 'The query was not saved.');
+        showDone(res.ticketId, data);
+      })
+      .catch(function (err) {
+        var msg = (err && err.message) ? err.message : String(err);
+        showAlert('Your query wasn’t submitted. ' + msg + ' Check your connection and submit again.');
+      })
+      .then(function () { setBusy(false); });
+  });
+
+  document.getElementById('againBtn').addEventListener('click', resetForm);
+  document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
+
+  /* ---------- Init ---------- */
+  setCategory('');
+  syncChoice('priority');
+  syncChoice('contactPref');
+  prioHint.textContent = PRIORITY_HINTS.Medium;
+  updateCount();
+})();
+</script>
+</body>
+</html>
