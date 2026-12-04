@@ -1,62 +1,296 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- Look of the page: "aurora", "ocean", "midnight" or "classic" (the first design). -->
+<html lang="en" data-look="aurora">
 <head>
 <base target="_top">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Customer Query Form | Corestack Technologies</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Enquiry &amp; Support Form | Corestack Technologies</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
+  /* Layout: navy "service desk" rail with the step list on the left, one step of the form at a time on the right.
+     On phones the rail collapses to a top bar with a progress line, and Back / Continue stick to the bottom. */
   :root {
-    color-scheme: light dark;
-    --bg: #EDF0F4;
+    color-scheme: light;
+    --bg: #EBEFF4;
     --panel: #FFFFFF;
     --ink: #14213D;
     --muted: #5A6878;
-    --line: #CDD5DF;
-    --field: rgba(247, 249, 251, 0.82);
+    --line: #D3DAE3;
+    --field: #F6F8FA;
+    --rail: #14213D;
+    --rail-2: #1C2D52;
+    --rail-ink: #EEF2F8;
+    --rail-muted: #9DAAC0;
     --sw: #4C5BD4;   /* Software   */
     --hw: #C47A12;   /* Hardware   */
     --nw: #0E8C7F;   /* Networking */
+    --dev: #B0367C;  /* Software Development */
     --danger: #B42318;
     --ok: #067647;
-    --accent: var(--ink);
-    --wm-opacity: 0.07;
+    --on-accent: #FFFFFF;
+    --accent: #3A4E86;
+    --shadow: 0 30px 60px -40px rgba(20, 33, 61, 0.55);
+    --page-art: none;
+    --page-art-size: auto;
+    --shell-bg: var(--panel);
+    --shell-blur: none;
+    --rail-bg: var(--rail);
+    --btn: var(--ink);
+    --btn-border: var(--ink);
+    --btn-ink: var(--panel);
+    --foot-ink: var(--muted);
+    --wm-opacity: 0.06;
+    --font: "Archivo", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
     --wm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='240' viewBox='0 0 380 240'%3E%3Cg transform='rotate(-28 190 120)' fill='%2314213D' font-family='Arial,Helvetica,sans-serif' font-weight='700' text-anchor='middle'%3E%3Ctext x='190' y='116' font-size='21' letter-spacing='5'%3ECORESTACK%3C/text%3E%3Ctext x='190' y='138' font-size='11' letter-spacing='6.5'%3ETECHNOLOGIES%3C/text%3E%3C/g%3E%3C/svg%3E");
   }
   @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0E1420;
-      --panel: #151D2B;
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0C121D;
+      --panel: #141C2A;
       --ink: #E4EAF2;
       --muted: #98A6B8;
-      --line: #2C384C;
-      --field: rgba(17, 24, 39, 0.78);
+      --line: #2A364A;
+      --field: #101724;
+      --rail: #0A1020;
+      --rail-2: #16223B;
+      --rail-ink: #E4EAF2;
+      --rail-muted: #8D9AB0;
       --sw: #8E99F3;
       --hw: #E3A548;
       --nw: #3FC1B2;
+      --dev: #EE82BF;
       --danger: #F97066;
       --ok: #47CD89;
-      --wm-opacity: 0.05;
+      --on-accent: #0C121D;
+      --accent: #9DB0E8;
+      --shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.8);
+      --wm-opacity: 0.045;
       --wm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='240' viewBox='0 0 380 240'%3E%3Cg transform='rotate(-28 190 120)' fill='%23FFFFFF' font-family='Arial,Helvetica,sans-serif' font-weight='700' text-anchor='middle'%3E%3Ctext x='190' y='116' font-size='21' letter-spacing='5'%3ECORESTACK%3C/text%3E%3Ctext x='190' y='138' font-size='11' letter-spacing='6.5'%3ETECHNOLOGIES%3C/text%3E%3C/g%3E%3C/svg%3E");
     }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0C121D;
+    --panel: #141C2A;
+    --ink: #E4EAF2;
+    --muted: #98A6B8;
+    --line: #2A364A;
+    --field: #101724;
+    --rail: #0A1020;
+    --rail-2: #16223B;
+    --rail-ink: #E4EAF2;
+    --rail-muted: #8D9AB0;
+    --sw: #8E99F3;
+    --hw: #E3A548;
+    --nw: #3FC1B2;
+    --dev: #EE82BF;
+    --danger: #F97066;
+    --ok: #47CD89;
+    --on-accent: #0C121D;
+    --accent: #9DB0E8;
+    --shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.8);
+    --wm-opacity: 0.045;
+    --wm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='240' viewBox='0 0 380 240'%3E%3Cg transform='rotate(-28 190 120)' fill='%23FFFFFF' font-family='Arial,Helvetica,sans-serif' font-weight='700' text-anchor='middle'%3E%3Ctext x='190' y='116' font-size='21' letter-spacing='5'%3ECORESTACK%3C/text%3E%3Ctext x='190' y='138' font-size='11' letter-spacing='6.5'%3ETECHNOLOGIES%3C/text%3E%3C/g%3E%3C/svg%3E");
+  }
+
+
+  /* ================= Looks ================= */
+  /* Aurora: soft violet / pink / cyan glow behind a frosted card */
+  :root[data-look="aurora"] {
+    --bg: #F4F2FF;
+    --page-art: radial-gradient(60% 50% at 0% 0%, rgba(124, 92, 255, .38), transparent 70%), radial-gradient(50% 45% at 100% 8%, rgba(255, 111, 181, .30), transparent 70%), radial-gradient(60% 60% at 80% 100%, rgba(46, 197, 255, .30), transparent 70%);
+    --panel: #FFFFFF;
+    --shell-bg: rgba(255, 255, 255, .80);
+    --shell-blur: blur(18px);
+    --ink: #1B1640;
+    --muted: #615C80;
+    --line: #E2DEF5;
+    --field: #F8F7FE;
+    --rail: #2A1A6E;
+    --rail-bg: linear-gradient(165deg, #2A1A6E 0%, #4B23B5 55%, #8A2FB8 100%);
+    --rail-2: rgba(255, 255, 255, .2);
+    --rail-ink: #FFFFFF;
+    --rail-muted: #D3CAF7;
+    --btn: linear-gradient(135deg, #6D4BFF, #C13FD0);
+    --btn-border: transparent;
+    --btn-ink: #FFFFFF;
+    --accent: #6D4BFF;
+    --foot-ink: #615C80;
+    --shadow: 0 40px 80px -40px rgba(76, 35, 181, .5);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"])[data-look="aurora"] {
+      color-scheme: dark;
+      --bg: #0D0A1F;
+      --page-art: radial-gradient(60% 50% at 0% 0%, rgba(124, 92, 255, .30), transparent 70%), radial-gradient(50% 45% at 100% 8%, rgba(255, 111, 181, .18), transparent 70%), radial-gradient(60% 60% at 80% 100%, rgba(46, 197, 255, .18), transparent 70%);
+      --panel: #17132E;
+      --shell-bg: rgba(23, 19, 46, .82);
+      --ink: #EDEAFF;
+      --muted: #A59FC9;
+      --line: #2F2952;
+      --field: #120F26;
+      --rail: #1A1045;
+      --rail-bg: linear-gradient(165deg, #1A1045 0%, #341A86 60%, #5E1F80 100%);
+      --rail-2: rgba(255, 255, 255, .16);
+      --rail-ink: #FFFFFF;
+      --rail-muted: #B9AEEA;
+      --accent: #A996FF;
+      --on-accent: #0D0A1F;
+      --btn-ink: #FFFFFF;
+      --foot-ink: #A59FC9;
+      --shadow: 0 40px 80px -40px rgba(0, 0, 0, .8);
+    }
+    :root:not([data-theme="light"])[data-look="ocean"] {
+      color-scheme: dark;
+      --bg: #031634;
+      --page-art: radial-gradient(rgba(255, 255, 255, .06) 1px, transparent 1.6px), linear-gradient(140deg, #03122C 0%, #062A63 50%, #0A4C6E 100%);
+      --panel: #0E1B33;
+      --shell-bg: #0E1B33;
+      --ink: #E3ECFA;
+      --muted: #91A3C2;
+      --line: #22355A;
+      --field: #0A162B;
+      --rail: #0A1530;
+      --rail-bg: #0A1530;
+      --rail-2: #1E3157;
+      --rail-ink: #E3ECFA;
+      --rail-muted: #8197BE;
+      --btn: #3D8BFF;
+      --btn-border: #3D8BFF;
+      --btn-ink: #04122E;
+      --accent: #6AA6FF;
+      --on-accent: #04122E;
+      --foot-ink: rgba(227, 236, 250, .8);
+      --shadow: 0 40px 80px -40px rgba(0, 0, 0, .8);
+    }
+  }
+  :root[data-theme="dark"][data-look="aurora"] {
+      color-scheme: dark;
+      --bg: #0D0A1F;
+      --page-art: radial-gradient(60% 50% at 0% 0%, rgba(124, 92, 255, .30), transparent 70%), radial-gradient(50% 45% at 100% 8%, rgba(255, 111, 181, .18), transparent 70%), radial-gradient(60% 60% at 80% 100%, rgba(46, 197, 255, .18), transparent 70%);
+      --panel: #17132E;
+      --shell-bg: rgba(23, 19, 46, .82);
+      --ink: #EDEAFF;
+      --muted: #A59FC9;
+      --line: #2F2952;
+      --field: #120F26;
+      --rail: #1A1045;
+      --rail-bg: linear-gradient(165deg, #1A1045 0%, #341A86 60%, #5E1F80 100%);
+      --rail-2: rgba(255, 255, 255, .16);
+      --rail-ink: #FFFFFF;
+      --rail-muted: #B9AEEA;
+      --accent: #A996FF;
+      --on-accent: #0D0A1F;
+      --btn-ink: #FFFFFF;
+      --foot-ink: #A59FC9;
+      --shadow: 0 40px 80px -40px rgba(0, 0, 0, .8);
+  }
+
+  /* Ocean: bright blue gradient with a dot grid, clean white card */
+  :root[data-look="ocean"] {
+    --bg: #0A4FCB;
+    --page-art: radial-gradient(rgba(255, 255, 255, .14) 1px, transparent 1.6px), linear-gradient(140deg, #0A3FB8 0%, #0B6BE0 45%, #11B5D8 100%);
+    --page-art-size: 22px 22px, auto;
+    --panel: #FFFFFF;
+    --shell-bg: #FFFFFF;
+    --ink: #0B1F44;
+    --muted: #5A6B88;
+    --line: #DCE5F2;
+    --field: #F5F8FD;
+    --rail: #F1F6FF;
+    --rail-bg: #F1F6FF;
+    --rail-2: #D5E2F7;
+    --rail-ink: #0B1F44;
+    --rail-muted: #5F78A3;
+    --btn: #0A5BFF;
+    --btn-border: #0A5BFF;
+    --btn-ink: #FFFFFF;
+    --accent: #0A5BFF;
+    --foot-ink: rgba(255, 255, 255, .88);
+    --shadow: 0 40px 80px -36px rgba(3, 20, 70, .6);
+  }
+  :root[data-theme="dark"][data-look="ocean"] {
+      color-scheme: dark;
+      --bg: #031634;
+      --page-art: radial-gradient(rgba(255, 255, 255, .06) 1px, transparent 1.6px), linear-gradient(140deg, #03122C 0%, #062A63 50%, #0A4C6E 100%);
+      --panel: #0E1B33;
+      --shell-bg: #0E1B33;
+      --ink: #E3ECFA;
+      --muted: #91A3C2;
+      --line: #22355A;
+      --field: #0A162B;
+      --rail: #0A1530;
+      --rail-bg: #0A1530;
+      --rail-2: #1E3157;
+      --rail-ink: #E3ECFA;
+      --rail-muted: #8197BE;
+      --btn: #3D8BFF;
+      --btn-border: #3D8BFF;
+      --btn-ink: #04122E;
+      --accent: #6AA6FF;
+      --on-accent: #04122E;
+      --foot-ink: rgba(227, 236, 250, .8);
+      --shadow: 0 40px 80px -40px rgba(0, 0, 0, .8);
+  }
+
+  /* Midnight: always dark, fine grid with an emerald glow */
+  :root[data-look="midnight"] {
+    color-scheme: dark;
+    --bg: #070A10;
+    --page-art: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px), radial-gradient(60% 50% at 50% 0%, rgba(16, 185, 129, .20), transparent 70%);
+    --page-art-size: 32px 32px, 32px 32px, auto;
+    --panel: #0F141D;
+    --shell-bg: rgba(15, 20, 29, .92);
+    --shell-blur: blur(10px);
+    --ink: #E8EDF5;
+    --muted: #8A96A8;
+    --line: #222B38;
+    --field: #0B1018;
+    --rail: #0A0E15;
+    --rail-bg: linear-gradient(180deg, #0A0E15 0%, #0B1A17 100%);
+    --rail-2: #1F2733;
+    --rail-ink: #E8EDF5;
+    --rail-muted: #7D8899;
+    --sw: #8E99F3;
+    --hw: #E3A548;
+    --nw: #3FC1B2;
+    --dev: #EE82BF;
+    --danger: #F97066;
+    --ok: #34D399;
+    --btn: #10B981;
+    --btn-border: #10B981;
+    --btn-ink: #04140E;
+    --accent: #34D399;
+    --on-accent: #070A10;
+    --foot-ink: #8A96A8;
+    --shadow: 0 0 0 1px rgba(52, 211, 153, .08), 0 40px 80px -40px rgba(16, 185, 129, .35);
+    --wm-opacity: 0.04;
+    --wm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='240' viewBox='0 0 380 240'%3E%3Cg transform='rotate(-28 190 120)' fill='%23FFFFFF' font-family='Arial,Helvetica,sans-serif' font-weight='700' text-anchor='middle'%3E%3Ctext x='190' y='116' font-size='21' letter-spacing='5'%3ECORESTACK%3C/text%3E%3Ctext x='190' y='138' font-size='11' letter-spacing='6.5'%3ETECHNOLOGIES%3C/text%3E%3C/g%3E%3C/svg%3E");
   }
 
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background: var(--bg);
+    background-color: var(--bg);
+    background-image: var(--page-art);
+    background-size: var(--page-art-size);
+    background-attachment: fixed;
     color: var(--ink);
-    font-family: "Archivo", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: var(--font);
     font-size: 16px;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
+  [hidden] { display: none !important; }
+  button { font: inherit; }
 
-  /* ---------- Watermark (sits over the whole page, never blocks clicks) ---------- */
+  /* ---------- Watermark (over the whole page, never blocks clicks) ---------- */
   .watermark {
     position: fixed;
     inset: 0;
@@ -71,15 +305,55 @@
     print-color-adjust: exact;
   }
 
-  .page {
-    width: min(100% - 32px, 780px);
-    margin: 0 auto;
-    padding: 36px 0 48px;
+  .vh {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
   }
 
-  /* ---------- Masthead ---------- */
-  .brand { display: flex; align-items: center; gap: 12px; }
-  .mark { width: 44px; height: 44px; flex: none; }
+  /* ---------- Shell ---------- */
+  .page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding-block: 32px 40px;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+  .shell {
+    display: grid;
+    grid-template-columns: 310px minmax(0, 1fr);
+    background: var(--shell-bg);
+    -webkit-backdrop-filter: var(--shell-blur);
+    backdrop-filter: var(--shell-blur);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    min-height: 640px;
+  }
+
+  /* ---------- Rail ---------- */
+  .rail {
+    position: relative;
+    overflow: hidden;
+    background: var(--rail-bg);
+    color: var(--rail-ink);
+    padding: 30px 26px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+  .rail-emblem {
+    position: absolute;
+    right: -90px;
+    bottom: -60px;
+    width: 320px;
+    height: 320px;
+    color: var(--rail-ink);
+    opacity: 0.05;
+    pointer-events: none;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; position: relative; }
+  .mark { width: 42px; height: 42px; flex: none; }
   .mark .m1 { fill: var(--sw); }
   .mark .m2 { fill: var(--hw); }
   .mark .m3 { fill: var(--nw); }
@@ -89,212 +363,426 @@
     line-height: 1.05;
     font-weight: 800;
     font-stretch: 120%;
-    font-size: 1.3rem;
+    font-size: 1.22rem;
     letter-spacing: 0.01em;
   }
   .brand-name small {
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     font-weight: 500;
     font-stretch: 112%;
-    letter-spacing: 0.14em;
-    color: var(--muted);
-    margin-top: 3px;
+    letter-spacing: 0.16em;
+    color: var(--rail-muted);
+    margin-top: 4px;
+    text-transform: uppercase;
   }
 
-  .intro { margin: 34px 0 22px; max-width: 60ch; }
-  .intro h1 {
+  .rail-intro { position: relative; }
+  .rail-intro h1 {
     margin: 0 0 8px;
-    font-size: clamp(1.9rem, 5vw, 2.6rem);
+    font-size: 1.75rem;
     line-height: 1.08;
     font-weight: 800;
     font-stretch: 116%;
-    letter-spacing: -0.01em;
+    text-wrap: balance;
   }
-  .intro p { margin: 0; color: var(--muted); font-size: 1.02rem; }
+  .rail-intro p { margin: 0; color: var(--rail-muted); font-size: 0.93rem; }
 
-  /* ---------- Panel ---------- */
-  .panel {
-    position: relative;
-    overflow: hidden;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: clamp(20px, 4.5vw, 40px);
-    box-shadow: 0 22px 44px -30px rgba(20, 33, 61, 0.45);
-  }
-  .panel[data-cat="software"]   { --accent: var(--sw); }
-  .panel[data-cat="hardware"]   { --accent: var(--hw); }
-  .panel[data-cat="networking"] { --accent: var(--nw); }
-
-  .emblem {
+  .steps { list-style: none; margin: 0; padding: 0; position: relative; display: flex; flex-direction: column; }
+  .steps li { position: relative; }
+  .steps li + li::before {
+    content: "";
     position: absolute;
-    right: -60px;
-    bottom: -70px;
-    width: 360px;
-    height: 360px;
-    color: var(--ink);
-    opacity: 0.045;
-    pointer-events: none;
-    z-index: 0;
+    left: 15px;
+    top: -12px;
+    height: 24px;
+    width: 2px;
+    background: var(--rail-2);
   }
-  form, .done { position: relative; z-index: 1; }
+  .steps li.is-done + li::before { background: var(--rail-muted); }
+  .step-btn {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 12px 10px 12px 0;
+    background: none;
+    border: 0;
+    color: inherit;
+    text-align: left;
+    cursor: default;
+    border-radius: 10px;
+  }
+  .step-btn:enabled { cursor: pointer; }
+  .step-btn:enabled:hover .step-name { text-decoration: underline; text-underline-offset: 3px; }
+  .step-btn:focus-visible { outline: 2px solid var(--rail-ink); outline-offset: 2px; }
+  .step-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    font-weight: 600;
+    border: 1.5px solid var(--rail-2);
+    color: var(--rail-muted);
+    background: var(--rail);
+    position: relative;
+    z-index: 1;
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+  }
+  .step-num svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .step-num .chk { display: none; }
+  li.is-done .step-num { background: var(--rail-muted); border-color: var(--rail-muted); color: var(--rail); }
+  li.is-done .step-num .n { display: none; }
+  li.is-done .step-num .chk { display: block; }
+  li.is-current .step-num { background: var(--rail-ink); border-color: var(--rail-ink); color: var(--rail); }
+  .step-text { display: flex; flex-direction: column; min-width: 0; padding-top: 4px; }
+  .step-name { font-weight: 700; font-stretch: 108%; font-size: 0.98rem; color: var(--rail-muted); }
+  li.is-current .step-name, li.is-done .step-name { color: var(--rail-ink); }
+  .step-val {
+    font-size: 0.82rem;
+    color: var(--rail-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .step-val:empty { display: none; }
 
-  .req-note { margin: 0 0 22px; font-size: 0.85rem; color: var(--muted); }
-  .req { color: var(--danger); }
+  .rail-foot {
+    margin-top: auto;
+    position: relative;
+    border-top: 1px solid var(--rail-2);
+    padding-top: 18px;
+    font-size: 0.84rem;
+    color: var(--rail-muted);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .rail-foot svg { width: 18px; height: 18px; flex: none; margin-top: 2px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-  .block + .block { border-top: 1px solid var(--line); margin-top: 30px; padding-top: 28px; }
-  .block h2 {
-    margin: 0 0 16px;
-    font-size: 1.14rem;
+  /* Mobile top bar progress (hidden on desktop) */
+  .mbar { display: none; }
+
+  /* ---------- Main panel ---------- */
+  .main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    --accent-cat: var(--accent);
+  }
+  .main[data-cat="software"]   { --accent-cat: var(--sw); }
+  .main[data-cat="hardware"]   { --accent-cat: var(--hw); }
+  .main[data-cat="networking"] { --accent-cat: var(--nw); }
+  .main[data-cat="software-development"] { --accent-cat: var(--dev); }
+  .main::before {
+    content: "";
+    height: 4px;
+    background: var(--line);
+    background: linear-gradient(90deg, var(--accent-cat) var(--progress, 25%), var(--line) var(--progress, 25%));
+    transition: --progress .3s ease;
+  }
+
+  form { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+  .pane {
+    flex: 1;
+    padding: clamp(22px, 4vw, 44px) clamp(20px, 4.5vw, 52px) 24px;
+    animation: paneIn .28s ease both;
+  }
+  @keyframes paneIn { from { opacity: .001; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .eyebrow {
+    margin: 0 0 6px;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .pane h2 {
+    margin: 0 0 6px;
+    font-size: clamp(1.45rem, 3.2vw, 1.85rem);
+    line-height: 1.15;
+    font-weight: 800;
+    font-stretch: 112%;
+    text-wrap: balance;
+  }
+  .pane .lede { margin: 0 0 26px; color: var(--muted); max-width: 58ch; }
+
+  .q { margin-top: 28px; }
+  .lede + .q { margin-top: 0; }
+  .q-label, label.q-label, legend.q-label {
+    display: block;
+    font-size: 0.93rem;
     font-weight: 700;
-    font-stretch: 110%;
+    margin: 0 0 10px;
+    padding: 0;
   }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .opt { font-weight: 400; color: var(--muted); font-size: 0.86rem; }
 
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 18px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .span-2 { grid-column: 1 / -1; }
-  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-  .block > .field + .field, .grid + .field, .stack-wrap + .grid, .grid + .seg-group, .field + .seg-group { margin-top: 18px; }
+  .field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  .field label { font-size: 0.9rem; font-weight: 600; }
 
-  label, legend { font-size: 0.9rem; font-weight: 600; }
-  .opt { font-weight: 400; color: var(--muted); }
-
-  input[type="text"], input[type="email"], input[type="tel"], select, textarea {
+  input[type="text"], input[type="email"], input[type="tel"], textarea {
     width: 100%;
     font: inherit;
     font-size: 1rem;
     color: var(--ink);
     background: var(--field);
     border: 1.5px solid var(--line);
-    border-radius: 7px;
-    padding: 11px 12px;
-    transition: border-color 0.15s ease;
+    border-radius: 9px;
+    padding: 12px 13px;
+    transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
   }
-  textarea { min-height: 150px; resize: vertical; line-height: 1.55; }
-  select:disabled { color: var(--muted); cursor: not-allowed; }
-  input::placeholder, textarea::placeholder { color: var(--muted); opacity: 0.8; }
-  input:focus-visible, select:focus-visible, textarea:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 1px;
-    border-color: var(--accent);
+  input:hover, textarea:hover { border-color: var(--muted); }
+  textarea { min-height: 170px; resize: vertical; line-height: 1.55; }
+  input::placeholder, textarea::placeholder { color: var(--muted); opacity: .75; }
+  input:focus-visible, textarea:focus-visible {
+    outline: none;
+    border-color: var(--accent-cat);
+    background: var(--panel);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-cat) 22%, transparent);
   }
   [aria-invalid="true"] { border-color: var(--danger) !important; }
 
-  .error { margin: 0; font-size: 0.84rem; color: var(--danger); }
+  .error { margin: 0; font-size: 0.85rem; color: var(--danger); font-weight: 500; }
   .error:empty { display: none; }
-  .hint { margin: 0; font-size: 0.84rem; color: var(--muted); }
-  .count { align-self: flex-end; font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .q > .error, .q .chips + .error, .cats + .error { margin-top: 8px; }
+  .hint { margin: 0; font-size: 0.85rem; color: var(--muted); }
+  .meta-row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .count { font-family: var(--mono); font-size: 0.76rem; color: var(--muted); font-variant-numeric: tabular-nums; margin-left: auto; white-space: nowrap; }
+  .count.is-low { color: var(--danger); }
 
-  .vh {
-    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
-    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-  }
-
-  /* ---------- Category picker: the "stack" ---------- */
-  .stack { display: grid; gap: 12px; }
-  .layer {
+  /* ---------- Category cards ---------- */
+  .cats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .cats .cat { flex-direction: row; align-items: center; padding: 16px 48px 16px 16px; }
+  .cats .tick, .paths .tick { top: 50%; transform: translateY(-50%); }
+  .paths { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .paths .cat { --c: var(--accent); padding: 18px 48px 18px 18px; flex-direction: row; align-items: center; }
+  .paths.has-choice .cat:not(.is-selected) { opacity: .62; }
+  .contents { display: contents; }
+  .cat {
     --c: var(--sw);
     position: relative;
-    display: grid;
-    grid-template-columns: 46px 1fr 24px;
-    align-items: center;
-    gap: 14px;
-    padding: 14px 16px 14px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px 16px 16px;
     background: var(--field);
     border: 1.5px solid var(--line);
-    border-radius: 10px;
-    box-shadow: 0 5px 0 var(--line);
+    border-radius: 12px;
     cursor: pointer;
-    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
+    transition: border-color .18s ease, background-color .18s ease, transform .18s ease, box-shadow .18s ease;
   }
-  .layer[data-cat="software"]   { --c: var(--sw); margin-inline: 36px; }
-  .layer[data-cat="hardware"]   { --c: var(--hw); margin-inline: 18px; }
-  .layer[data-cat="networking"] { --c: var(--nw); }
-  .layer::before {
-    content: "";
-    position: absolute;
-    left: -1.5px; top: -1.5px; bottom: -1.5px;
-    width: 6px;
-    border-radius: 10px 0 0 10px;
-    background: var(--c);
-  }
-  .layer:hover { border-color: var(--c); }
-  .layer.is-selected {
+  .cat[data-cat="software"]   { --c: var(--sw); }
+  .cat[data-cat="hardware"]   { --c: var(--hw); }
+  .cat[data-cat="networking"] { --c: var(--nw); }
+  .cat[data-cat="software-development"] { --c: var(--dev); }
+  .cat:hover { border-color: var(--c); transform: translateY(-2px); }
+  .cat.is-selected {
     border-color: var(--c);
-    background: var(--panel);
     background: color-mix(in srgb, var(--c) 9%, var(--panel));
-    box-shadow: 0 5px 0 var(--c);
-    transform: translateY(-3px);
+    box-shadow: 0 0 0 1.5px var(--c), 0 14px 26px -18px var(--c);
   }
-  .stack.has-choice .layer:not(.is-selected) { opacity: 0.7; }
-  .layer:has(input:focus-visible) { outline: 2px solid var(--c); outline-offset: 3px; }
-
-  .layer-icon {
+  .cats.has-choice .cat:not(.is-selected) { opacity: .62; }
+  .cats.has-choice .cat:not(.is-selected):hover { opacity: 1; }
+  .cat:has(input:focus-visible) { outline: 2px solid var(--c); outline-offset: 3px; }
+  .cat-icon {
     width: 46px; height: 46px;
     display: grid; place-items: center;
-    border-radius: 9px;
+    border-radius: 11px;
     color: var(--c);
-    background: rgba(127, 127, 127, 0.1);
-    background: color-mix(in srgb, var(--c) 14%, transparent);
+    background: color-mix(in srgb, var(--c) 15%, transparent);
   }
-  .layer-icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .layer-text { display: flex; flex-direction: column; min-width: 0; }
-  .layer-text strong { font-size: 1.06rem; font-weight: 700; font-stretch: 112%; }
-  .layer-text span { font-size: 0.86rem; color: var(--muted); }
-
+  .cat-icon svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .cat-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .cat-text strong { font-size: 1.08rem; font-weight: 700; font-stretch: 112%; }
+  .cat-text span { font-size: 0.84rem; color: var(--muted); line-height: 1.4; }
   .tick {
-    width: 24px; height: 24px;
+    position: absolute;
+    top: 14px; right: 14px;
+    width: 22px; height: 22px;
     border-radius: 50%;
     border: 1.5px solid var(--line);
     display: grid; place-items: center;
+    background: var(--panel);
   }
-  .tick svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
-  .layer.is-selected .tick { background: var(--c); border-color: var(--c); }
-  .layer.is-selected .tick svg { opacity: 1; }
-  @media (prefers-color-scheme: dark) { .tick svg { stroke: #0E1420; } }
+  .tick svg { width: 13px; height: 13px; fill: none; stroke: var(--on-accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+  .cat.is-selected .tick { background: var(--c); border-color: var(--c); }
+  .cat.is-selected .tick svg { opacity: 1; }
 
-  .stack-wrap .error { margin-top: 10px; }
-
-  /* ---------- Segmented choices (priority, contact) ---------- */
-  .seg-group { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
-  .seg-group legend { padding: 0; margin-bottom: 8px; }
-  .seg {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    background: var(--field);
+  /* ---------- Issue chips ---------- */
+  .issue-wrap { animation: paneIn .25s ease both; }
+  .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+  .chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 14px;
     border: 1.5px solid var(--line);
-    border-radius: 8px;
-    overflow: hidden;
+    border-radius: 999px;
+    background: var(--field);
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color .15s ease, background-color .15s ease, color .15s ease;
   }
-  .seg.three { grid-template-columns: repeat(3, 1fr); }
+  .chip input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .chip:hover { border-color: var(--accent-cat); }
+  .chips.soft .chip.is-selected { background: var(--ink); border-color: var(--ink); color: var(--panel); }
+  .chip.is-selected {
+    background: var(--accent-cat);
+    border-color: var(--accent-cat);
+    color: var(--on-accent);
+    font-weight: 600;
+  }
+  .chip:has(input:focus-visible) { outline: 2px solid var(--accent-cat); outline-offset: 2px; }
+  .chips[aria-invalid="true"] .chip { border-color: color-mix(in srgb, var(--danger) 55%, var(--line)); }
+  .issue-empty {
+    margin: 0;
+    padding: 14px 16px;
+    border: 1.5px dashed var(--line);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  /* ---------- Priority scale ---------- */
+  .prio { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .prio label {
+    --p: var(--muted);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 11px 12px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: var(--field);
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.94rem;
+    transition: border-color .15s ease, background-color .15s ease;
+  }
+  .prio label[data-v="Low"]      { --p: var(--nw); }
+  .prio label[data-v="Medium"]   { --p: var(--sw); }
+  .prio label[data-v="High"]     { --p: var(--hw); }
+  .prio label[data-v="Critical"] { --p: var(--danger); }
+  .prio input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .bars { display: flex; gap: 3px; height: 6px; }
+  .bars i { flex: 1; border-radius: 2px; background: var(--line); }
+  .prio label[data-v="Low"] .bars i:nth-child(-n+1),
+  .prio label[data-v="Medium"] .bars i:nth-child(-n+2),
+  .prio label[data-v="High"] .bars i:nth-child(-n+3),
+  .prio label[data-v="Critical"] .bars i { background: var(--p); }
+  .prio label:hover { border-color: var(--p); }
+  .prio label.is-selected { border-color: var(--p); background: color-mix(in srgb, var(--p) 10%, var(--panel)); box-shadow: 0 0 0 1px var(--p); }
+  .prio label:has(input:focus-visible) { outline: 2px solid var(--p); outline-offset: 2px; }
+  .prio-hint {
+    margin: 10px 0 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+    display: flex; gap: 8px; align-items: center;
+  }
+  .prio-hint::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--p-cur, var(--sw)); flex: none; }
+
+  /* ---------- Contact preference ---------- */
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .seg label {
     position: relative;
-    padding: 10px 6px;
-    text-align: center;
-    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 8px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: var(--field);
     font-weight: 600;
+    font-size: 0.93rem;
     color: var(--muted);
     cursor: pointer;
-    border-left: 1.5px solid var(--line);
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition: border-color .15s ease, background-color .15s ease, color .15s ease;
   }
-  .seg label:first-child { border-left: 0; }
+  .seg label svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .seg input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-  .seg label.is-selected { background: var(--ink); color: var(--panel); }
-  .seg label.is-selected[data-v="High"] { background: var(--hw); color: #fff; }
-  .seg label.is-selected[data-v="Critical"] { background: var(--danger); color: #fff; }
-  .seg label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: -4px; }
+  .seg label:hover { border-color: var(--ink); }
+  .seg label.is-selected { background: var(--ink); border-color: var(--ink); color: var(--panel); }
+  .seg label:has(input:focus-visible) { outline: 2px solid var(--accent-cat); outline-offset: 2px; }
 
-  .two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+  /* ---------- Tips ---------- */
+  .tips {
+    margin-top: 22px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--accent-cat) 7%, var(--panel));
+    border: 1px solid color-mix(in srgb, var(--accent-cat) 25%, var(--line));
+    font-size: 0.88rem;
+  }
+  .tips strong { display: block; margin-bottom: 4px; }
+  .tips ul { margin: 0; padding-left: 18px; color: var(--muted); }
 
-  /* ---------- Consent + actions ---------- */
-  .consent { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 22px; }
-  .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; cursor: pointer; }
-  .check input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--ink); flex: none; }
-  .consent .error { margin: 6px 0 0 28px; }
+  /* ---------- Review ---------- */
+  .review { display: flex; flex-direction: column; gap: 14px; }
+  .rv {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+    background: var(--field);
+  }
+  .rv-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .rv-head h3 { margin: 0; font-size: 0.78rem; font-family: var(--mono); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .link-btn {
+    background: none; border: 0; padding: 4px 2px;
+    color: var(--accent-cat); font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    text-decoration: underline; text-underline-offset: 3px;
+  }
+  .link-btn:focus-visible { outline: 2px solid var(--accent-cat); outline-offset: 2px; border-radius: 4px; }
+  .rv dl { margin: 0; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 16px; }
+  .rv dt { color: var(--muted); font-size: 0.88rem; }
+  .rv dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .rv dd.clamp { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; font-weight: 500; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 2px 10px; border-radius: 999px;
+    font-size: 0.84rem; font-weight: 700;
+    background: color-mix(in srgb, var(--pc, var(--muted)) 14%, transparent);
+    color: var(--pc, var(--ink));
+  }
 
-  .actions { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .consent {
+    margin-top: 20px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+  }
+  .consent.is-invalid { border-color: var(--danger); }
+  .check { display: flex; gap: 12px; align-items: flex-start; font-weight: 500; cursor: pointer; }
+  .check input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--accent-cat); flex: none; }
+  .consent .error { margin: 6px 0 0 32px; }
+
+  /* ---------- Action bar ---------- */
+  .actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px clamp(20px, 4.5vw, 52px);
+    padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--line);
+    background: var(--panel);
+  }
+  .actions .step-of { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); letter-spacing: .06em; }
+  .actions .spacer { flex: 1; }
   .btn {
-    font: inherit;
     font-size: 1rem;
     font-weight: 700;
     font-stretch: 106%;
@@ -302,99 +790,198 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    padding: 13px 26px;
-    border-radius: 8px;
-    border: 1.5px solid var(--ink);
-    background: var(--ink);
-    color: var(--panel);
+    white-space: nowrap;
+    padding: 13px 24px;
+    border-radius: 10px;
+    border: 1.5px solid var(--btn-border);
+    background: var(--btn);
+    color: var(--btn-ink);
     cursor: pointer;
-    transition: filter 0.15s ease;
+    transition: filter .15s ease, transform .15s ease, background-color .15s ease;
   }
   .btn:hover { filter: brightness(1.15); }
-  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .btn.ghost { background: transparent; color: var(--ink); }
-  .btn:disabled { opacity: 0.7; cursor: progress; }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible { outline: 2px solid var(--accent-cat); outline-offset: 3px; }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn.ghost:hover { border-color: var(--ink); filter: none; }
+  .btn.go { background: var(--ok); border-color: var(--ok); color: var(--on-accent); }
+  .btn:disabled { opacity: .7; cursor: progress; }
+  .btn .arrow { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   .spinner {
     display: none;
     width: 16px; height: 16px;
     border: 2px solid currentColor;
     border-right-color: transparent;
     border-radius: 50%;
-    animation: spin 0.8s linear infinite;
+    animation: spin .8s linear infinite;
   }
   .btn.is-busy .spinner { display: inline-block; }
+  .btn.is-busy .arrow { display: none; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
   .alert {
-    margin-top: 16px;
+    margin: 0 clamp(20px, 4.5vw, 52px) 4px;
     padding: 12px 14px;
     border: 1.5px solid var(--danger);
-    border-radius: 8px;
+    border-radius: 10px;
     color: var(--danger);
-    background: var(--panel);
     background: color-mix(in srgb, var(--danger) 8%, var(--panel));
-    font-size: 0.93rem;
+    font-size: 0.92rem;
+    font-weight: 500;
   }
 
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
-  /* ---------- Success ---------- */
+  /* ---------- Success / ticket ---------- */
+  .done { padding: clamp(24px, 4.5vw, 48px) clamp(20px, 4.5vw, 52px) 36px; animation: paneIn .35s ease both; }
   .done:focus { outline: none; }
+  .done-head { display: flex; gap: 16px; align-items: center; }
   .done-mark {
-    width: 52px; height: 52px; border-radius: 50%;
+    width: 54px; height: 54px; border-radius: 50%; flex: none;
     display: grid; place-items: center;
-    background: var(--ok); color: #fff;
+    background: var(--ok); color: var(--on-accent);
+    animation: pop .45s cubic-bezier(.2, 1.4, .4, 1) both .1s;
   }
+  @keyframes pop { from { transform: scale(.4); opacity: .001; } to { transform: none; opacity: 1; } }
   .done-mark svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-  @media (prefers-color-scheme: dark) { .done-mark { color: #0E1420; } }
-  .done h2 { margin: 18px 0 6px; font-size: 1.7rem; font-weight: 800; font-stretch: 116%; }
-  .done > p { margin: 0; color: var(--muted); }
+  .done h2 { margin: 0; font-size: clamp(1.5rem, 3.5vw, 1.95rem); line-height: 1.15; font-weight: 800; font-stretch: 112%; }
+  .done-head p { margin: 4px 0 0; color: var(--muted); }
+
   .ticket {
-    display: inline-block;
-    margin: 18px 0 22px;
-    padding: 12px 18px;
-    border: 1.5px dashed var(--accent);
-    border-radius: 10px;
-    font-size: clamp(1.5rem, 5vw, 2.1rem);
-    font-weight: 800;
-    font-stretch: 115%;
-    letter-spacing: 0.04em;
+    margin: 28px 0 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    background: var(--field);
+    overflow: hidden;
+  }
+  .ticket-main { padding: 20px 22px; min-width: 0; border-right: 2px dashed var(--line); position: relative; }
+  .ticket-main::before, .ticket-main::after {
+    content: ""; position: absolute; right: -11px; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--panel); border: 1.5px solid var(--line);
+  }
+  .ticket-main::before { top: -11px; }
+  .ticket-main::after { bottom: -11px; }
+  .ticket-label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .ticket-id {
+    margin-top: 4px;
+    font-family: var(--mono);
+    font-size: clamp(1.45rem, 4.6vw, 2.2rem);
+    font-weight: 600;
+    letter-spacing: 0.02em;
     font-variant-numeric: tabular-nums;
     user-select: all;
+    overflow-wrap: anywhere;
   }
-  .summary { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; margin: 0; }
+  .ticket-meta { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .ticket-side { padding: 20px 22px; display: flex; align-items: center; }
+  .copy-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 14px; border-radius: 9px;
+    border: 1.5px solid var(--line); background: var(--panel); color: var(--ink);
+    font-weight: 700; font-size: 0.9rem; cursor: pointer;
+  }
+  .copy-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .copy-btn:hover { border-color: var(--ink); }
+  .copy-btn:focus-visible { outline: 2px solid var(--accent-cat); outline-offset: 2px; }
+
+  .done-grid { margin-top: 26px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 26px; }
+  .summary { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; align-content: start; }
   .summary div { min-width: 0; }
   .summary dt { font-size: 0.8rem; color: var(--muted); }
   .summary dd { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
-  .done-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .summary .wide { grid-column: 1 / -1; }
+  .next h3 { margin: 0 0 12px; font-size: 0.78rem; font-family: var(--mono); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .next ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .next li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; font-size: 0.92rem; }
+  .next li span {
+    width: 26px; height: 26px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: var(--mono); font-size: 0.75rem; font-weight: 600;
+    border: 1.5px solid var(--line); color: var(--muted);
+  }
+  .next li:first-child span { background: var(--ok); border-color: var(--ok); color: var(--on-accent); }
+  .next li b { display: block; }
+  .next li small { color: var(--muted); font-size: 0.85rem; }
+  .done-actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
 
-  .foot { margin-top: 22px; font-size: 0.82rem; color: var(--muted); }
+  .foot { margin: 18px 4px 0; font-size: 0.8rem; color: var(--foot-ink); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; }
 
-  /* ---------- Responsive ---------- */
-  @media (max-width: 640px) {
-    .page { padding-top: 24px; }
-    .grid, .two-up, .summary { grid-template-columns: 1fr; }
-    .layer[data-cat="software"] { margin-inline: 14px; }
-    .layer[data-cat="hardware"] { margin-inline: 7px; }
-    .layer { grid-template-columns: 40px 1fr 22px; gap: 12px; padding: 12px 12px 12px 16px; }
-    .layer-icon { width: 40px; height: 40px; }
-    .seg label { font-size: 0.84rem; padding: 10px 2px; }
-    .actions .btn, .done-actions .btn { width: 100%; }
+  /* ---------- Tablet ---------- */
+  @media (max-width: 900px) {
+    .shell { grid-template-columns: 250px minmax(0, 1fr); }
+    .rail { padding: 24px 20px; }
+    .rail-intro h1 { font-size: 1.45rem; }
+    .cats, .paths { grid-template-columns: 1fr; }
+    .cat { flex-direction: row; align-items: center; padding: 14px 48px 14px 14px; }
+    .tick { top: 50%; transform: translateY(-50%); }
+    .done-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 680px) {
+    .page { padding-block: 0 24px; padding-left: 0; padding-right: 0; }
+    .shell { display: block; border-radius: 0; border: 0; box-shadow: none; min-height: 100vh; background: var(--panel); }
+    .foot { color: var(--muted); }
+    .rail {
+      padding: 18px max(16px, env(safe-area-inset-left, 0px)) 18px;
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+      gap: 14px;
+    }
+    .rail-emblem { width: 200px; height: 200px; right: -60px; bottom: -70px; }
+    .rail-intro, .steps, .rail-foot { display: none; }
+    .brand .mark { width: 34px; height: 34px; }
+    .brand-name { font-size: 1.05rem; }
+    .mbar { display: flex; flex-direction: column; gap: 8px; position: relative; }
+    .mbar-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .mbar-title { font-weight: 800; font-stretch: 112%; font-size: 1.15rem; }
+    .mbar-count { font-family: var(--mono); font-size: 0.76rem; color: var(--rail-muted); white-space: nowrap; }
+    .mbar-track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .mbar-track i { height: 4px; border-radius: 2px; background: var(--rail-2); transition: background-color .25s ease; }
+    .mbar-track i.on { background: var(--rail-ink); }
+    .main::before { display: none; }
+    .pane { padding: 22px max(16px, env(safe-area-inset-left, 0px)) 18px; padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+    .pane .lede { margin-bottom: 20px; }
+    .grid { grid-template-columns: 1fr; gap: 16px; }
+    .prio { grid-template-columns: repeat(2, 1fr); }
+    .seg label { font-size: 0.86rem; padding: 11px 4px; gap: 6px; }
+    .rv dl { grid-template-columns: 1fr; gap: 2px; }
+    .rv dd { margin-bottom: 8px; }
+    .actions { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); box-shadow: 0 -10px 24px -18px rgba(0,0,0,.35); }
+    .actions .step-of { display: none; }
+    .actions .btn { padding: 13px 18px; }
+    #nextBtn { flex: 1; }
+    .alert { margin-left: 16px; margin-right: 16px; }
+    .done { padding: 24px 16px 28px; }
+    .ticket { grid-template-columns: 1fr; }
+    .ticket-main { border-right: 0; border-bottom: 2px dashed var(--line); }
+    .ticket-main::before, .ticket-main::after { top: auto; bottom: -11px; right: auto; }
+    .ticket-main::before { left: -11px; }
+    .ticket-main::after { right: -11px; }
+    .ticket-side { padding: 14px 22px; }
+    .summary { grid-template-columns: 1fr; }
+    .done-actions .btn { width: 100%; }
+    .foot { margin: 16px 16px 0; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition: none !important; }
-    .layer.is-selected { transform: none; }
-    .spinner { animation-duration: 2s; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
   }
 
   /* ---------- Print (acknowledgement keeps the watermark) ---------- */
   @media print {
     :root { color-scheme: light; }
     body { background: #fff; }
-    .page { width: 100%; padding: 0; }
-    .panel { box-shadow: none; }
-    .done-actions, .intro p { display: none; }
+    .page { max-width: none; padding: 0; }
+    .shell { display: block; border: 0; box-shadow: none; }
+    .rail-intro, .steps, .rail-foot, .mbar, .done-actions, .copy-btn, .ticket-side, .main::before { display: none !important; }
+    .rail { background: #fff; color: #14213D; padding: 0 0 16px; }
+    .brand-name small { color: #5A6878; }
+    .done { padding: 0; animation: none; }
+    .ticket { grid-template-columns: 1fr; }
+    .ticket-main { border-right: 0; }
+    .ticket-main::before, .ticket-main::after { display: none; }
   }
 </style>
 </head>
@@ -402,180 +989,359 @@
 <div class="watermark" aria-hidden="true"></div>
 
 <div class="page">
-  <header class="brand">
-    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
-      <path class="m1" d="M24 4 42 12 24 20 6 12Z"/>
-      <path class="m2" d="M6 18.5 24 26.5 42 18.5V23.5L24 31.5 6 23.5Z"/>
-      <path class="m3" d="M6 30 24 38 42 30V35L24 43 6 35Z"/>
-    </svg>
-    <span class="brand-name">Corestack<small>Technologies</small></span>
-  </header>
+  <div class="shell">
 
-  <section class="intro">
-    <h1>Raise a support query</h1>
-    <p>Tell us what’s not working. You’ll get a ticket ID to quote whenever you follow up with our support team.</p>
-  </section>
+    <!-- ================= Rail ================= -->
+    <aside class="rail">
+      <svg class="rail-emblem" viewBox="0 0 48 48" aria-hidden="true" fill="currentColor">
+        <path d="M24 4 42 12 24 20 6 12Z"/>
+        <path d="M6 18.5 24 26.5 42 18.5V23.5L24 31.5 6 23.5Z"/>
+        <path d="M6 30 24 38 42 30V35L24 43 6 35Z"/>
+      </svg>
 
-  <main class="panel" id="panel">
-    <svg class="emblem" viewBox="0 0 48 48" aria-hidden="true" fill="currentColor">
-      <path d="M24 4 42 12 24 20 6 12Z"/>
-      <path d="M6 18.5 24 26.5 42 18.5V23.5L24 31.5 6 23.5Z"/>
-      <path d="M6 30 24 38 42 30V35L24 43 6 35Z"/>
-    </svg>
+      <header class="brand">
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path class="m1" d="M24 4 42 12 24 20 6 12Z"/>
+          <path class="m2" d="M6 18.5 24 26.5 42 18.5V23.5L24 31.5 6 23.5Z"/>
+          <path class="m3" d="M6 30 24 38 42 30V35L24 43 6 35Z"/>
+        </svg>
+        <span class="brand-name">Corestack<small>Technologies</small></span>
+      </header>
 
-    <form id="queryForm" novalidate>
-      <p class="req-note">Fields marked <span class="req">*</span> are required.</p>
+      <div class="rail-intro">
+        <h1>Enquiries &amp; support</h1>
+        <p>Planning something new, or need help with something that isn’t working? Four short steps, about two minutes. You’ll get a reference ID to quote when you follow up.</p>
+      </div>
 
-      <!-- Your details -->
-      <section class="block">
-        <h2>Your details</h2>
-        <div class="grid">
-          <div class="field">
-            <label for="fullName">Full name <span class="req" aria-hidden="true">*</span></label>
-            <input type="text" id="fullName" name="fullName" autocomplete="name" maxlength="100" aria-describedby="err-fullName">
-            <p class="error" id="err-fullName" data-for="fullName"></p>
+      <!-- Phone progress -->
+      <div class="mbar" aria-hidden="true">
+        <div class="mbar-top">
+          <span class="mbar-title" id="mbarTitle">How can we help?</span>
+          <span class="mbar-count" id="mbarCount">Step 1 of 4</span>
+        </div>
+        <div class="mbar-track" id="mbarTrack"><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <nav aria-label="Form steps">
+        <ol class="steps" id="steps">
+          <li data-step="0"><button type="button" class="step-btn"><span class="step-num"><span class="n">1</span><svg class="chk" viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><span class="step-text"><span class="step-name">Topic</span><span class="step-val" id="rv0"></span></span></button></li>
+          <li data-step="1"><button type="button" class="step-btn"><span class="step-num"><span class="n">2</span><svg class="chk" viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><span class="step-text"><span class="step-name" id="stepName1">Details</span><span class="step-val" id="rv1"></span></span></button></li>
+          <li data-step="2"><button type="button" class="step-btn"><span class="step-num"><span class="n">3</span><svg class="chk" viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><span class="step-text"><span class="step-name">Your details</span><span class="step-val" id="rv2"></span></span></button></li>
+          <li data-step="3"><button type="button" class="step-btn"><span class="step-num"><span class="n">4</span><svg class="chk" viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><span class="step-text"><span class="step-name">Review &amp; submit</span><span class="step-val" id="rv3"></span></span></button></li>
+        </ol>
+      </nav>
+
+      <div class="rail-foot">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <span>Your details are used only to respond to your request.</span>
+      </div>
+    </aside>
+
+    <!-- ================= Main ================= -->
+    <main class="main" id="main">
+      <form id="queryForm" novalidate>
+
+        <!-- Step 1: Topic -->
+        <section class="pane" data-pane="0" aria-labelledby="h0">
+          <p class="eyebrow">Step 1 of 4</p>
+          <h2 id="h0" tabindex="-1">How can we help?</h2>
+          <p class="lede">Tell us whether this is something new you need, or help with something you already have.</p>
+
+          <div class="q">
+            <span class="q-label" id="pathLabel">What do you need?</span>
+            <div class="paths" id="paths" role="radiogroup" aria-labelledby="pathLabel" data-group="requestType" aria-describedby="err-requestType">
+              <label class="cat" data-path="enquiry">
+                <input class="vh" type="radio" name="requestType" value="New Enquiry">
+                <span class="cat-icon"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></span>
+                <span class="cat-text"><strong>New requirement</strong><span>A new project, purchase, installation or quotation</span></span>
+                <span class="tick"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span>
+              </label>
+              <label class="cat" data-path="support">
+                <input class="vh" type="radio" name="requestType" value="Support">
+                <span class="cat-icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.8 1.8 0 0 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.3-.5-.5-2.3Z"/></svg></span>
+                <span class="cat-text"><strong>Support for an issue</strong><span>Something isn’t working, is slow or needs fixing</span></span>
+                <span class="tick"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span>
+              </label>
+            </div>
+            <p class="error" id="err-requestType" data-for="requestType"></p>
           </div>
-          <div class="field">
-            <label for="company">Company or organisation <span class="opt">(optional)</span></label>
-            <input type="text" id="company" name="company" autocomplete="organization" maxlength="150">
+
+          <div class="q">
+            <span class="q-label" id="catLabel">Which area?</span>
+            <div class="cats" id="cats" role="radiogroup" aria-labelledby="catLabel" data-group="category" aria-describedby="err-category">
+              <label class="cat" data-cat="software-development">
+                <input class="vh" type="radio" name="category" value="Software Development">
+                <span class="cat-icon"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span>
+                <span class="cat-text"><strong>Software Development</strong><span>Websites, mobile apps and custom software</span></span>
+                <span class="tick"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span>
+              </label>
+              <label class="cat" data-cat="software">
+                <input class="vh" type="radio" name="category" value="Software">
+                <span class="cat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18"/><path d="m10 12-2 2 2 2"/><path d="m14 12 2 2-2 2"/></svg></span>
+                <span class="cat-text"><strong>Software</strong><span>Windows, Office, licences, Tally and antivirus</span></span>
+                <span class="tick"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span>
+              </label>
+              <label class="cat" data-cat="hardware">
+                <input class="vh" type="radio" name="category" value="Hardware">
+                <span class="cat-icon"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span>
+                <span class="cat-text"><strong>Hardware</strong><span>Computers, printers, servers and peripherals</span></span>
+                <span class="tick"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span>
+              </label>
+              <label class="cat" data-cat="networking">
+                <input class="vh" type="radio" name="category" value="Networking">
+                <span class="cat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2v4.3M12 11.5l-5.6 5.8M12 11.5l5.6 5.8"/></svg></span>
+                <span class="cat-text"><strong>Networking</strong><span>Internet, Wi-Fi, firewalls, VPN and CCTV</span></span>
+                <span class="tick"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span>
+              </label>
+            </div>
+            <p class="error" id="err-category" data-for="category"></p>
           </div>
-          <div class="field">
-            <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
-            <input type="email" id="email" name="email" autocomplete="email" maxlength="150" placeholder="name@example.com" aria-describedby="err-email">
-            <p class="error" id="err-email" data-for="email"></p>
+
+          <div class="q">
+            <span class="q-label" id="issueLabel">What is it about?</span>
+            <p class="issue-empty" id="issueEmpty">Choose what you need and an area above to see the options.</p>
+            <div class="issue-wrap" id="issueWrap" hidden>
+              <div class="chips" id="chips" role="radiogroup" aria-labelledby="issueLabel" data-group="issueType" aria-describedby="err-issueType"></div>
+              <p class="error" id="err-issueType" data-for="issueType"></p>
+            </div>
           </div>
-          <div class="field">
-            <label for="phone">Phone <span class="req" aria-hidden="true">*</span></label>
-            <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="+91 98765 43210" aria-describedby="err-phone">
-            <p class="error" id="err-phone" data-for="phone"></p>
+
+          <fieldset class="q" data-only="support">
+            <legend class="q-label">How urgent is it?</legend>
+            <div class="prio" data-group="priority">
+              <label data-v="Low"><input type="radio" name="priority" value="Low"><span>Low</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></label>
+              <label data-v="Medium"><input type="radio" name="priority" value="Medium" checked><span>Medium</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></label>
+              <label data-v="High"><input type="radio" name="priority" value="High"><span>High</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></label>
+              <label data-v="Critical"><input type="radio" name="priority" value="Critical"><span>Critical</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></label>
+            </div>
+            <p class="prio-hint" id="prioHint" aria-live="polite"></p>
+            <p class="error" id="err-priority" data-for="priority"></p>
+          </fieldset>
+        </section>
+
+        <!-- Step 2: Problem -->
+        <section class="pane" data-pane="1" aria-labelledby="h1" hidden>
+          <p class="eyebrow">Step 2 of 4</p>
+          <h2 id="h1" tabindex="-1">Tell us what’s happening</h2>
+          <p class="lede" id="lede1">The more our engineer knows up front, the faster they can fix it.</p>
+
+          <div class="grid">
+            <div class="field span-2">
+              <div class="meta-row">
+                <label for="subject" id="subjLabel">Subject</label>
+                <span class="count" id="subjCount">0 / 150</span>
+              </div>
+              <input type="text" id="subject" name="subject" maxlength="150" placeholder="One line that sums up the problem" aria-describedby="err-subject">
+              <p class="error" id="err-subject" data-for="subject"></p>
+            </div>
+            <div class="field span-2">
+              <div class="meta-row">
+                <label for="description" id="descLabel">Details</label>
+                <span class="count" id="descCount">0 / 2000</span>
+              </div>
+              <textarea id="description" name="description" maxlength="2000" placeholder="What happened, when it started, any error message you saw, and what you’ve already tried." aria-describedby="err-description descCount"></textarea>
+              <p class="error" id="err-description" data-for="description"></p>
+            </div>
+            <div class="field span-2">
+              <label for="product"><span id="productLabel">Product, device or version</span> <span class="opt">Optional</span></label>
+              <input type="text" id="product" name="product" maxlength="150" placeholder="Model name, software version">
+            </div>
           </div>
+
+          <div data-only="enquiry">
+            <fieldset class="q">
+              <legend class="q-label">Approximate budget <span class="opt">Optional</span></legend>
+              <div class="chips soft" data-group="budget">
+                <label class="chip"><input type="radio" name="budget" value="Under ₹25,000">Under ₹25,000</label>
+                <label class="chip"><input type="radio" name="budget" value="₹25,000 – ₹1 lakh">₹25,000 – ₹1 lakh</label>
+                <label class="chip"><input type="radio" name="budget" value="₹1 – 5 lakh">₹1 – 5 lakh</label>
+                <label class="chip"><input type="radio" name="budget" value="₹5 – 20 lakh">₹5 – 20 lakh</label>
+                <label class="chip"><input type="radio" name="budget" value="Above ₹20 lakh">Above ₹20 lakh</label>
+                <label class="chip"><input type="radio" name="budget" value="Not sure yet">Not sure yet</label>
+              </div>
+            </fieldset>
+            <fieldset class="q">
+              <legend class="q-label">When do you need it? <span class="opt">Optional</span></legend>
+              <div class="chips soft" data-group="timeline">
+                <label class="chip"><input type="radio" name="timeline" value="As soon as possible">As soon as possible</label>
+                <label class="chip"><input type="radio" name="timeline" value="Within 1 month">Within 1 month</label>
+                <label class="chip"><input type="radio" name="timeline" value="1 – 3 months">1 – 3 months</label>
+                <label class="chip"><input type="radio" name="timeline" value="3 months or more">3 months or more</label>
+                <label class="chip"><input type="radio" name="timeline" value="Just exploring">Just exploring</label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="tips">
+            <strong id="tipsTitle">Helpful to include</strong>
+            <ul id="tipsList">
+              <li>The exact error message, or a description of what you see on screen</li>
+              <li>When it started and whether it affects one person or everyone</li>
+              <li>Anything you’ve already tried, like restarting</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Step 3: Contact -->
+        <section class="pane" data-pane="2" aria-labelledby="h2" hidden>
+          <p class="eyebrow">Step 3 of 4</p>
+          <h2 id="h2" tabindex="-1">How can we reach you?</h2>
+          <p class="lede">We’ll use these details only to respond to your request.</p>
+
+          <div class="grid">
+            <div class="field">
+              <label for="fullName">Full name</label>
+              <input type="text" id="fullName" name="fullName" autocomplete="name" maxlength="100" aria-describedby="err-fullName">
+              <p class="error" id="err-fullName" data-for="fullName"></p>
+            </div>
+            <div class="field">
+              <label for="company">Company or organisation <span class="opt">Optional</span></label>
+              <input type="text" id="company" name="company" autocomplete="organization" maxlength="150">
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" maxlength="150" placeholder="name@example.com" aria-describedby="err-email">
+              <p class="error" id="err-email" data-for="email"></p>
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="+91 98765 43210" aria-describedby="err-phone">
+              <p class="error" id="err-phone" data-for="phone"></p>
+            </div>
+          </div>
+
+          <fieldset class="q" style="margin-top:26px">
+            <legend class="q-label">Best way to contact you</legend>
+            <div class="seg" data-group="contactPref">
+              <label data-v="Phone"><input type="radio" name="contactPref" value="Phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Phone</label>
+              <label data-v="Email"><input type="radio" name="contactPref" value="Email" checked><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</label>
+              <label data-v="WhatsApp"><input type="radio" name="contactPref" value="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/></svg>WhatsApp</label>
+            </div>
+          </fieldset>
+        </section>
+
+        <!-- Step 4: Review -->
+        <section class="pane" data-pane="3" aria-labelledby="h3" hidden>
+          <p class="eyebrow">Step 4 of 4</p>
+          <h2 id="h3" tabindex="-1">Check and submit</h2>
+          <p class="lede">Make sure everything looks right. You can go back to change anything.</p>
+
+          <div class="review">
+            <div class="rv">
+              <div class="rv-head"><h3>Topic</h3><button type="button" class="link-btn" data-goto="0">Edit</button></div>
+              <dl>
+                <dt>Request</dt><dd id="r-requestType"></dd>
+                <dt>Area</dt><dd id="r-category"></dd>
+                <dt>About</dt><dd id="r-issueType"></dd>
+                <div class="contents" data-only="support"><dt>Priority</dt><dd id="r-priority"></dd></div>
+              </dl>
+            </div>
+            <div class="rv">
+              <div class="rv-head"><h3 id="rvH1">Details</h3><button type="button" class="link-btn" data-goto="1">Edit</button></div>
+              <dl>
+                <dt>Subject</dt><dd id="r-subject"></dd>
+                <dt>Details</dt><dd id="r-description" class="clamp"></dd>
+                <dt id="r-productLabel">Product or device</dt><dd id="r-product"></dd>
+                <div class="contents" data-only="enquiry"><dt>Budget</dt><dd id="r-budget"></dd><dt>Timeline</dt><dd id="r-timeline"></dd></div>
+              </dl>
+            </div>
+            <div class="rv">
+              <div class="rv-head"><h3>Your details</h3><button type="button" class="link-btn" data-goto="2">Edit</button></div>
+              <dl>
+                <dt>Name</dt><dd id="r-fullName"></dd>
+                <dt>Company</dt><dd id="r-company"></dd>
+                <dt>Email</dt><dd id="r-email"></dd>
+                <dt>Phone</dt><dd id="r-phone"></dd>
+                <dt>Contact by</dt><dd id="r-contactPref"></dd>
+              </dl>
+            </div>
+          </div>
+
+          <div class="consent" id="consentBox">
+            <label class="check">
+              <input type="checkbox" id="consent" name="consent" aria-describedby="err-consent">
+              <span>I agree to be contacted about this request using the details above.</span>
+            </label>
+            <p class="error" id="err-consent" data-for="consent"></p>
+          </div>
+        </section>
+
+        <!-- Honeypot: hidden from people, catches spam bots -->
+        <div class="hp" aria-hidden="true">
+          <label for="website">Leave this empty</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="alert" id="formAlert" role="alert" hidden></div>
+
+        <div class="actions">
+          <button type="button" class="btn ghost" id="backBtn" hidden>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            <span>Back</span>
+          </button>
+          <span class="step-of" id="stepOf">Step 1 of 4</span>
+          <span class="spacer"></span>
+          <button type="submit" class="btn" id="nextBtn">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="btn-label">Continue</span>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </form>
+
+      <!-- ================= Success ================= -->
+      <section class="done" id="done" hidden tabindex="-1" aria-live="polite">
+        <div class="done-head">
+          <div class="done-mark"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></div>
+          <div>
+            <h2 id="doneTitle">Query received</h2>
+            <p id="doneLine">Thank you. Our support team has your query.</p>
+          </div>
+        </div>
+
+        <div class="ticket">
+          <div class="ticket-main">
+            <div class="ticket-label" id="ticketLabel">Your ticket ID</div>
+            <div class="ticket-id" id="ticketId"></div>
+            <div class="ticket-meta" id="ticketMeta"></div>
+          </div>
+          <div class="ticket-side">
+            <button type="button" class="copy-btn" id="copyBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+              <span id="copyLabel">Copy ID</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="done-grid">
+          <dl class="summary">
+            <div><dt>Name</dt><dd id="sName"></dd></div>
+            <div><dt>Submitted on</dt><dd id="sTime"></dd></div>
+            <div><dt>Area</dt><dd id="sCat"></dd></div>
+            <div><dt>About</dt><dd id="sIssue"></dd></div>
+            <div><dt id="sPrioLabel">Priority</dt><dd id="sPrio"></dd></div>
+            <div><dt>We’ll contact you by</dt><dd id="sContact"></dd></div>
+            <div class="wide"><dt>Subject</dt><dd id="sSubject"></dd></div>
+          </dl>
+          <div class="next">
+            <h3>What happens next</h3>
+            <ol>
+              <li><span>✓</span><div><b>Logged with our team</b><small>Saved under the ID above.</small></div></li>
+              <li><span>2</span><div><b id="next2b">An engineer reviews it</b><small id="next2s">Queries are picked up in order of priority.</small></div></li>
+              <li><span>3</span><div><b id="next3b">We get in touch</b><small id="nextContact">We’ll contact you by email.</small></div></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="done-actions">
+          <button type="button" class="btn" id="againBtn">Send another request</button>
+          <button type="button" class="btn ghost" id="printBtn">Print acknowledgement</button>
         </div>
       </section>
+    </main>
+  </div>
 
-      <!-- Category -->
-      <section class="block">
-        <h2 id="catHeading">What is the query about? <span class="req" aria-hidden="true">*</span></h2>
-        <div class="stack-wrap">
-          <div class="stack" id="stack" role="radiogroup" aria-labelledby="catHeading" data-group="category" aria-describedby="err-category">
-            <label class="layer" data-cat="software">
-              <input class="vh" type="radio" name="category" value="Software">
-              <span class="layer-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18"/><path d="m10 12-2 2 2 2"/><path d="m14 12 2 2-2 2"/></svg></span>
-              <span class="layer-text"><strong>Software</strong><span>Applications, operating systems, licences, updates and errors</span></span>
-              <span class="tick"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span>
-            </label>
-            <label class="layer" data-cat="hardware">
-              <input class="vh" type="radio" name="category" value="Hardware">
-              <span class="layer-icon"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span>
-              <span class="layer-text"><strong>Hardware</strong><span>Computers, laptops, printers, servers and peripherals</span></span>
-              <span class="tick"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span>
-            </label>
-            <label class="layer" data-cat="networking">
-              <input class="vh" type="radio" name="category" value="Networking">
-              <span class="layer-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2v4.3M12 11.5l-5.6 5.8M12 11.5l5.6 5.8"/></svg></span>
-              <span class="layer-text"><strong>Networking</strong><span>Internet, Wi-Fi, routers, switches, firewalls and VPN</span></span>
-              <span class="tick"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span>
-            </label>
-          </div>
-          <p class="error" id="err-category" data-for="category"></p>
-        </div>
-
-        <div class="grid">
-          <div class="field">
-            <label for="issueType">Issue type <span class="req" aria-hidden="true">*</span></label>
-            <select id="issueType" name="issueType" aria-describedby="err-issueType"></select>
-            <p class="error" id="err-issueType" data-for="issueType"></p>
-          </div>
-          <div class="field">
-            <label for="product">Product, device or version <span class="opt">(optional)</span></label>
-            <input type="text" id="product" name="product" maxlength="150" placeholder="Model name, software version">
-          </div>
-        </div>
-
-        <fieldset class="seg-group">
-          <legend>Priority <span class="req" aria-hidden="true">*</span></legend>
-          <div class="seg" data-group="priority">
-            <label data-v="Low"><input type="radio" name="priority" value="Low">Low</label>
-            <label data-v="Medium"><input type="radio" name="priority" value="Medium" checked>Medium</label>
-            <label data-v="High"><input type="radio" name="priority" value="High">High</label>
-            <label data-v="Critical"><input type="radio" name="priority" value="Critical">Critical</label>
-          </div>
-          <p class="hint" id="prioHint" aria-live="polite"></p>
-          <p class="error" id="err-priority" data-for="priority"></p>
-        </fieldset>
-      </section>
-
-      <!-- Describe -->
-      <section class="block">
-        <h2>Describe the issue</h2>
-        <div class="field">
-          <label for="subject">Subject <span class="req" aria-hidden="true">*</span></label>
-          <input type="text" id="subject" name="subject" maxlength="150" placeholder="One line that sums up the problem" aria-describedby="err-subject">
-          <p class="error" id="err-subject" data-for="subject"></p>
-        </div>
-        <div class="field">
-          <label for="description">Details <span class="req" aria-hidden="true">*</span></label>
-          <textarea id="description" name="description" maxlength="2000" placeholder="What happened, when it started, any error message you saw, and what you’ve already tried." aria-describedby="err-description descCount"></textarea>
-          <span class="count" id="descCount">0 / 2000</span>
-          <p class="error" id="err-description" data-for="description"></p>
-        </div>
-
-        <fieldset class="seg-group">
-          <legend>Contact me by</legend>
-          <div class="seg three" data-group="contactPref">
-            <label data-v="Phone"><input type="radio" name="contactPref" value="Phone">Phone</label>
-            <label data-v="Email"><input type="radio" name="contactPref" value="Email" checked>Email</label>
-            <label data-v="WhatsApp"><input type="radio" name="contactPref" value="WhatsApp">WhatsApp</label>
-          </div>
-        </fieldset>
-      </section>
-
-      <!-- Honeypot: hidden from people, catches spam bots -->
-      <div class="hp" aria-hidden="true">
-        <label for="website">Leave this empty</label>
-        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-      </div>
-
-      <div class="consent">
-        <label class="check">
-          <input type="checkbox" id="consent" name="consent" aria-describedby="err-consent">
-          <span>I agree to be contacted about this query using the details above. <span class="req" aria-hidden="true">*</span></span>
-        </label>
-        <p class="error" id="err-consent" data-for="consent"></p>
-      </div>
-
-      <div class="actions">
-        <button type="submit" class="btn" id="submitBtn">
-          <span class="spinner" aria-hidden="true"></span>
-          <span class="btn-label">Submit query</span>
-        </button>
-      </div>
-
-      <div class="alert" id="formAlert" role="alert" hidden></div>
-    </form>
-
-    <!-- Success -->
-    <section class="done" id="done" hidden tabindex="-1" aria-live="polite">
-      <div class="done-mark"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></div>
-      <h2>Query submitted</h2>
-      <p>Quote this ticket ID whenever you follow up with our support team.</p>
-      <div class="ticket" id="ticketId"></div>
-      <dl class="summary">
-        <div><dt>Name</dt><dd id="sName"></dd></div>
-        <div><dt>Submitted on</dt><dd id="sTime"></dd></div>
-        <div><dt>Category</dt><dd id="sCat"></dd></div>
-        <div><dt>Issue type</dt><dd id="sIssue"></dd></div>
-        <div><dt>Priority</dt><dd id="sPrio"></dd></div>
-        <div><dt>We’ll contact you by</dt><dd id="sContact"></dd></div>
-        <div style="grid-column: 1 / -1"><dt>Subject</dt><dd id="sSubject"></dd></div>
-      </dl>
-      <div class="done-actions">
-        <button type="button" class="btn" id="againBtn">Raise another query</button>
-        <button type="button" class="btn ghost" id="printBtn">Print acknowledgement</button>
-      </div>
-    </section>
-  </main>
-
-  <p class="foot">© <span id="yr"></span> Corestack Technologies. Your details are used only to respond to this query.</p>
+  <p class="foot"><span>© <span id="yr"></span> Corestack Technologies</span><span>Quote your reference ID whenever you follow up.</span></p>
 </div>
 
 <script>
@@ -590,28 +1356,92 @@
   var SCRIPT_URL = '';
 
   var ISSUE_TYPES = {
-    Software: [
-      'Installation or setup', 'Licence or activation', 'Error, crash or bug',
-      'Update or upgrade', 'Slow performance', 'Email or Office apps',
-      'Virus or malware', 'Data backup or recovery', 'Other'
-    ],
-    Hardware: [
-      'Desktop or laptop', 'Printer or scanner', 'Server or storage',
-      'Monitor or display', 'Keyboard, mouse or peripherals', 'UPS or power',
-      'Repair or replacement', 'New purchase or quotation', 'Other'
-    ],
-    Networking: [
-      'Internet down or slow', 'Wi-Fi or wireless', 'Router or switch',
-      'LAN cabling', 'Firewall or security', 'VPN or remote access',
-      'IP address or DNS', 'CCTV or IP camera', 'Other'
-    ]
+    'Support': {
+      'Software Development': [
+        'Bug or error in an app we built', 'Change or new feature', 'Website down or slow',
+        'Hosting, domain or SSL', 'Login or user access', 'Other'
+      ],
+      Software: [
+        'Installation or setup', 'Licence or activation', 'Error, crash or bug',
+        'Update or upgrade', 'Slow performance', 'Email or Office apps',
+        'Virus or malware', 'Data backup or recovery', 'Other'
+      ],
+      Hardware: [
+        'Desktop or laptop', 'Printer or scanner', 'Server or storage',
+        'Monitor or display', 'Keyboard, mouse or peripherals', 'UPS or power',
+        'Repair or replacement', 'Other'
+      ],
+      Networking: [
+        'Internet down or slow', 'Wi-Fi or wireless', 'Router or switch',
+        'LAN cabling', 'Firewall or security', 'VPN or remote access',
+        'IP address or DNS', 'CCTV or IP camera', 'Other'
+      ]
+    },
+    'New Enquiry': {
+      'Software Development': [
+        'Business website', 'E-commerce store', 'Mobile app (Android / iOS)',
+        'Custom software or ERP', 'Web portal or dashboard', 'Integration or automation',
+        'Take over an existing app', 'Other'
+      ],
+      Software: [
+        'Software licences', 'Microsoft 365 or Google Workspace', 'Tally or accounting software',
+        'Antivirus or endpoint security', 'Backup solution', 'Other'
+      ],
+      Hardware: [
+        'New desktops or laptops', 'Printers or scanners', 'Server or storage',
+        'UPS or power backup', 'Full office IT setup', 'Annual maintenance contract (AMC)', 'Other'
+      ],
+      Networking: [
+        'New office network', 'Wi-Fi coverage', 'Firewall or security',
+        'CCTV installation', 'Structured cabling', 'VPN or remote access',
+        'Annual maintenance contract (AMC)', 'Other'
+      ]
+    }
   };
 
   var PRODUCT_HINTS = {
+    'Software Development': 'e.g. existing website link, Android app name',
     Software: 'e.g. Windows 11, Tally Prime 4.1, MS Office 2021',
     Hardware: 'e.g. HP LaserJet M1005, Dell Latitude 5420',
     Networking: 'e.g. TP-Link Archer C6, Cisco SG350 switch'
   };
+
+  // Wording that changes with "New requirement" vs "Support"
+  var COPY = {
+    'Support': {
+      step2: 'The problem', h1: 'Tell us what’s happening',
+      lede1: 'The more our engineer knows up front, the faster they can fix it.',
+      subj: 'Subject', subjPh: 'One line that sums up the problem',
+      desc: 'Details', descPh: 'What happened, when it started, any error message you saw, and what you’ve already tried.',
+      product: 'Product, device or version', productReview: 'Product or device',
+      tipsTitle: 'Helpful to include',
+      tips: ['The exact error message, or a description of what you see on screen',
+             'When it started and whether it affects one person or everyone',
+             'Anything you’ve already tried, like restarting'],
+      doneTitle: 'Query received', ticketLabel: 'Your ticket ID',
+      thanks: 'Our support team has your query.',
+      next2b: 'An engineer reviews it', next2s: 'Queries are picked up in order of priority.',
+      next3b: 'We get in touch'
+    },
+    'New Enquiry': {
+      step2: 'Your requirement', h1: 'Tell us what you need',
+      lede1: 'A few lines are enough. We’ll call you to understand the details before we quote.',
+      subj: 'What do you need?', subjPh: 'e.g. Website for our clinic, CCTV for a 2-floor office',
+      desc: 'Requirement details', descPh: 'What you’re looking for, how many users or locations, must-have features, and anything you already have in place.',
+      product: 'Existing setup or reference', productReview: 'Existing setup',
+      tipsTitle: 'Helpful for an accurate quote',
+      tips: ['Number of users, devices, cameras or locations',
+             'Features you must have, and any you’d like later',
+             'Websites or apps you like, or systems we need to connect to'],
+      doneTitle: 'Enquiry received', ticketLabel: 'Your reference ID',
+      thanks: 'Our team has your requirement.',
+      next2b: 'Our team studies your requirement', next2s: 'We may call to understand the scope.',
+      next3b: 'We share a proposal and quote'
+    }
+  };
+
+  var CAT_VARS = { 'Software Development': '--dev', Software: '--sw', Hardware: '--hw', Networking: '--nw' };
+  function slug(v) { return String(v || '').toLowerCase().replace(/\s+/g, '-'); }
 
   var PRIORITY_HINTS = {
     Low: 'A question or a minor inconvenience.',
@@ -619,37 +1449,42 @@
     High: 'Work is blocked for a person or a team.',
     Critical: 'Business-wide outage or a security incident.'
   };
+  var PRIORITY_VARS = { Low: '--nw', Medium: '--sw', High: '--hw', Critical: '--danger' };
+
+  var STEPS = [
+    { title: 'How can we help?',  fields: ['requestType', 'category', 'issueType', 'priority'] },
+    { title: 'Details',           fields: ['subject', 'description'] },
+    { title: 'Your details',      fields: ['fullName', 'email', 'phone'] },
+    { title: 'Review & submit',   fields: ['consent'] }
+  ];
+  var LAST = STEPS.length - 1;
 
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var MAX_DESC = 2000;
 
-  var form     = document.getElementById('queryForm');
-  var panel    = document.getElementById('panel');
-  var stack    = document.getElementById('stack');
-  var issueSel = document.getElementById('issueType');
-  var product  = document.getElementById('product');
-  var desc     = document.getElementById('description');
-  var counter  = document.getElementById('descCount');
-  var prioHint = document.getElementById('prioHint');
-  var alertBox = document.getElementById('formAlert');
-  var btn      = document.getElementById('submitBtn');
-  var btnLabel = btn.querySelector('.btn-label');
-  var done     = document.getElementById('done');
+  var $ = function (id) { return document.getElementById(id); };
+  var form     = $('queryForm');
+  var main     = $('main');
+  var cats     = $('cats');
+  var chips    = $('chips');
+  var product  = $('product');
+  var desc     = $('description');
+  var subj     = $('subject');
+  var prioHint = $('prioHint');
+  var alertBox = $('formAlert');
+  var nextBtn  = $('nextBtn');
+  var backBtn  = $('backBtn');
+  var btnLabel = nextBtn.querySelector('.btn-label');
+  var done     = $('done');
+  var panes    = form.querySelectorAll('.pane');
+  var stepLis  = $('steps').querySelectorAll('li');
 
-  document.getElementById('yr').textContent = new Date().getFullYear();
+  var current = 0;
+  var reached = 0;   // furthest step the visitor has unlocked
 
-  /* ---------- UI helpers ---------- */
-  function fillIssueTypes(cat) {
-    issueSel.innerHTML = '';
-    var first = new Option(cat ? 'Select issue type' : 'Choose a category above first', '');
-    first.disabled = true;
-    first.selected = true;
-    issueSel.add(first);
-    (ISSUE_TYPES[cat] || []).forEach(function (t) { issueSel.add(new Option(t, t)); });
-    issueSel.disabled = !cat;
-    product.placeholder = PRODUCT_HINTS[cat] || 'Model name, software version';
-  }
+  $('yr').textContent = new Date().getFullYear();
 
+  /* ---------- Choice helpers ---------- */
   function syncChoice(group) {
     var labels = form.querySelectorAll('[data-group="' + group + '"] label');
     Array.prototype.forEach.call(labels, function (l) {
@@ -658,59 +1493,121 @@
     });
   }
 
+  function currentPath() {
+    var r = form.elements.requestType;
+    return (r && r.value) || '';
+  }
+
+  function fillIssueTypes(cat) {
+    var path = currentPath();
+    var list = (path && cat && ISSUE_TYPES[path][cat]) || [];
+    var keep = form.elements.issueType && form.elements.issueType.value;
+    chips.innerHTML = '';
+    list.forEach(function (t, i) {
+      var label = document.createElement('label');
+      label.className = 'chip';
+      var input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'issueType';
+      input.value = t;
+      input.id = 'issue-' + i;
+      if (t === keep) input.checked = true;
+      label.appendChild(input);
+      label.appendChild(document.createTextNode(t));
+      chips.appendChild(label);
+    });
+    syncChoice('issueType');
+    $('issueWrap').hidden = !list.length;
+    $('issueEmpty').hidden = !!list.length;
+    $('issueEmpty').textContent = !path ? 'Choose what you need and an area above to see the options.' : 'Choose an area above to see the options.';
+    product.placeholder = PRODUCT_HINTS[cat] || 'Model name, software version';
+  }
+
   function setCategory(cat) {
     fillIssueTypes(cat);
-    stack.classList.toggle('has-choice', !!cat);
-    if (cat) panel.setAttribute('data-cat', cat.toLowerCase());
-    else panel.removeAttribute('data-cat');
+    cats.classList.toggle('has-choice', !!cat);
+    if (cat) main.setAttribute('data-cat', slug(cat));
+    else main.removeAttribute('data-cat');
     syncChoice('category');
   }
 
-  function updateCount() { counter.textContent = desc.value.length + ' / ' + MAX_DESC; }
+  function setPath(path) {
+    var c = COPY[path] || COPY['Support'];
+    $('paths').classList.toggle('has-choice', !!path);
+    syncChoice('requestType');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-only]'), function (el) {
+      el.hidden = !path || el.getAttribute('data-only') !== (path === 'New Enquiry' ? 'enquiry' : 'support');
+    });
+    $('stepName1').textContent = path ? c.step2 : 'Details';
+    $('rvH1').textContent = c.step2;
+    $('h1').textContent = c.h1;
+    $('lede1').textContent = c.lede1;
+    $('subjLabel').textContent = c.subj;
+    subj.placeholder = c.subjPh;
+    $('descLabel').textContent = c.desc;
+    desc.placeholder = c.descPh;
+    $('productLabel').textContent = c.product;
+    $('r-productLabel').textContent = c.productReview;
+    $('tipsTitle').textContent = c.tipsTitle;
+    var ul = $('tipsList'); ul.textContent = '';
+    c.tips.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+    STEPS[1].title = path ? c.step2 : 'Details';
+    fillIssueTypes(form.elements.category.value || '');
+  }
 
+  function setPriorityHint(p) {
+    prioHint.textContent = PRIORITY_HINTS[p] || '';
+    prioHint.style.setProperty('--p-cur', 'var(' + (PRIORITY_VARS[p] || '--sw') + ')');
+  }
+
+  function updateCounts() {
+    $('descCount').textContent = desc.value.length + ' / ' + MAX_DESC;
+    var n = desc.value.trim().length;
+    $('descCount').classList.toggle('is-low', n > 0 && n < 15);
+    $('subjCount').textContent = subj.value.length + ' / 150';
+  }
+
+  /* ---------- Errors ---------- */
   function errorTarget(name) {
     var group = form.querySelector('[data-group="' + name + '"]');
     if (group) return group;
     var el = form.elements[name];
     return (el && el.setAttribute) ? el : null;
   }
-
   function setError(name, msg) {
     var p = form.querySelector('.error[data-for="' + name + '"]');
     if (p) p.textContent = msg;
     var t = errorTarget(name);
     if (t) t.setAttribute('aria-invalid', 'true');
+    if (name === 'consent') $('consentBox').classList.add('is-invalid');
   }
-
   function clearError(name) {
     var p = form.querySelector('.error[data-for="' + name + '"]');
     if (p) p.textContent = '';
     var t = errorTarget(name);
     if (t) t.removeAttribute('aria-invalid');
+    if (name === 'consent') $('consentBox').classList.remove('is-invalid');
   }
-
   function clearAllErrors() {
     Array.prototype.forEach.call(form.querySelectorAll('.error[data-for]'), function (p) {
       clearError(p.getAttribute('data-for'));
     });
   }
-
   function focusField(name) {
     var el = form.elements[name];
     if (!el) return;
     if (el.length && !el.tagName) el = el[0];   // radio group
-    el.focus();
-    var box = el.closest('.field, .stack-wrap, .seg-group, .consent') || el;
+    el.focus({ preventScroll: true });
+    var box = el.closest('.field, .q, .consent') || el;
     box.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
-
   function showAlert(msg) { alertBox.textContent = msg; alertBox.hidden = false; }
   function hideAlert() { alertBox.hidden = true; alertBox.textContent = ''; }
-
-  function setBusy(on) {
-    btn.disabled = on;
-    btn.classList.toggle('is-busy', on);
-    btnLabel.textContent = on ? 'Submitting…' : 'Submit query';
+  // Once every flagged field is fixed, the summary alert goes too.
+  function maybeHideAlert() {
+    if (alertBox.hidden || nextBtn.disabled) return;
+    var open = Array.prototype.some.call(form.querySelectorAll('.error[data-for]'), function (p) { return p.textContent; });
+    if (!open && !/submitted/.test(alertBox.textContent)) hideAlert();
   }
 
   /* ---------- Data ---------- */
@@ -721,9 +1618,12 @@
       company: f.company.value.trim(),
       email: f.email.value.trim(),
       phone: f.phone.value.trim(),
+      requestType: f.requestType.value || '',
       category: f.category.value || '',
-      issueType: issueSel.disabled ? '' : issueSel.value,
-      priority: f.priority.value || '',
+      issueType: (f.issueType && f.issueType.value) || '',
+      priority: f.requestType.value === 'New Enquiry' ? '' : (f.priority.value || ''),
+      budget: f.requestType.value === 'New Enquiry' ? (f.budget.value || '') : '',
+      timeline: f.requestType.value === 'New Enquiry' ? (f.timeline.value || '') : '',
       product: f.product.value.trim(),
       subject: f.subject.value.trim(),
       description: f.description.value.trim(),
@@ -740,15 +1640,129 @@
     var digits = d.phone.replace(/\D/g, '');
     if (digits.length < 10 || digits.length > 15) e.phone = 'Enter a phone number with 10 to 15 digits.';
     else if (/[^\d+\-\s()]/.test(d.phone)) e.phone = 'Use only digits, spaces, + or -.';
-    if (!d.category) e.category = 'Choose Software, Hardware or Networking.';
-    if (d.category && !d.issueType) e.issueType = 'Select the type of issue.';
-    if (!d.priority) e.priority = 'Choose a priority.';
+    if (!d.requestType) e.requestType = 'Choose a new requirement or support for an issue.';
+    if (!d.category) e.category = 'Choose the area this is about.';
+    if (!d.issueType) e.issueType = (d.category && d.requestType) ? 'Pick the option that fits best.' : 'Choose what you need and an area first, then pick an option.';
+    if (d.requestType === 'Support' && !d.priority) e.priority = 'Choose how urgent it is.';
     if (d.subject.length < 4) e.subject = 'Add a short subject (at least 4 characters).';
     if (d.description.length < 15) e.description = 'Describe the issue in at least 15 characters.';
     if (!d.consent) e.consent = 'Tick this box so our team can contact you.';
     return e;
   }
 
+  function stepErrors(i, all) {
+    var out = {};
+    STEPS[i].fields.forEach(function (k) { if (all[k]) out[k] = all[k]; });
+    return out;
+  }
+
+  function firstBadStep(all) {
+    for (var i = 0; i <= LAST; i++) {
+      if (Object.keys(stepErrors(i, all)).length) return i;
+    }
+    return -1;
+  }
+
+  /* ---------- Rail summary + review ---------- */
+  function updateRail() {
+    var d = collect();
+    $('rv0').textContent = [d.requestType === 'New Enquiry' ? 'New requirement' : (d.requestType ? 'Support' : ''), d.category, d.issueType].filter(Boolean).join(' · ');
+    $('rv1').textContent = d.subject;
+    $('rv2').textContent = d.fullName;
+  }
+
+  function pill(text, cssVar) {
+    var s = document.createElement('span');
+    s.className = 'pill';
+    s.style.setProperty('--pc', 'var(' + cssVar + ')');
+    s.textContent = text;
+    return s;
+  }
+
+  function fillReview() {
+    var d = collect();
+    var catVar = CAT_VARS[d.category] || '--muted';
+    $('r-requestType').textContent = d.requestType === 'New Enquiry' ? 'New requirement' : 'Support for an issue';
+    $('r-budget').textContent = d.budget || 'Not given';
+    $('r-timeline').textContent = d.timeline || 'Not given';
+    var c = $('r-category'); c.textContent = ''; c.appendChild(pill(d.category, catVar));
+    var p = $('r-priority'); p.textContent = ''; p.appendChild(pill(d.priority, PRIORITY_VARS[d.priority] || '--muted'));
+    $('r-issueType').textContent = d.issueType;
+    $('r-subject').textContent = d.subject;
+    $('r-description').textContent = d.description;
+    $('r-product').textContent = d.product || '—';
+    $('r-fullName').textContent = d.fullName;
+    $('r-company').textContent = d.company || '—';
+    $('r-email').textContent = d.email;
+    $('r-phone').textContent = d.phone;
+    $('r-contactPref').textContent = d.contactPref;
+  }
+
+  /* ---------- Step navigation ---------- */
+  function showStep(i, opts) {
+    opts = opts || {};
+    current = i;
+    if (i > reached) reached = i;
+    Array.prototype.forEach.call(panes, function (p, n) { p.hidden = n !== i; });
+
+    Array.prototype.forEach.call(stepLis, function (li, n) {
+      li.classList.toggle('is-current', n === i);
+      li.classList.toggle('is-done', n < reached && n !== i || (n < i));
+      var b = li.querySelector('button');
+      b.disabled = n > reached || n === i;
+      if (n === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+
+    var bars = $('mbarTrack').querySelectorAll('i');
+    Array.prototype.forEach.call(bars, function (b, n) { b.classList.toggle('on', n <= i); });
+    $('mbarTitle').textContent = STEPS[i].title;
+    $('mbarCount').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
+    $('stepOf').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
+    main.style.setProperty('--progress', ((i + 1) / STEPS.length * 100) + '%');
+
+    backBtn.hidden = i === 0;
+    var last = i === LAST;
+    btnLabel.textContent = last ? 'Submit query' : 'Continue';
+    nextBtn.classList.toggle('go', last);
+
+    if (last) fillReview();
+    hideAlert();
+
+    if (!opts.noScroll) {
+      var top = main.getBoundingClientRect().top + window.pageYOffset - 8;
+      if (window.pageYOffset > top) window.scrollTo(0, Math.max(0, top));
+    }
+    if (opts.focus !== false) {
+      var h = $('h' + i);
+      if (h) h.focus({ preventScroll: true });
+    }
+  }
+
+  function tryAdvance() {
+    hideAlert();
+    var all = validate(collect());
+    var errs = stepErrors(current, all);
+    var keys = Object.keys(errs);
+    STEPS[current].fields.forEach(clearError);
+    if (keys.length) {
+      keys.forEach(function (k) { setError(k, errs[k]); });
+      showAlert(keys.length === 1
+        ? 'One thing needs attention before you continue.'
+        : keys.length + ' things need attention before you continue.');
+      focusField(keys[0]);
+      return;
+    }
+    showStep(current + 1);
+  }
+
+  function setBusy(on) {
+    nextBtn.disabled = on;
+    backBtn.disabled = on;
+    nextBtn.classList.toggle('is-busy', on);
+    btnLabel.textContent = on ? 'Submitting…' : (current === LAST ? 'Submit query' : 'Continue');
+  }
+
+  /* ---------- Submit ---------- */
   function send(data) {
     if (window.google && google.script && google.script.run) {
       return new Promise(function (resolve, reject) {
@@ -768,65 +1782,20 @@
       });
   }
 
-  function showDone(ticketId, d) {
-    document.getElementById('ticketId').textContent = ticketId || 'Received';
-    document.getElementById('sName').textContent = d.fullName;
-    document.getElementById('sTime').textContent = new Date().toLocaleString(undefined, {
-      day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
-    });
-    document.getElementById('sCat').textContent = d.category;
-    document.getElementById('sIssue').textContent = d.issueType;
-    document.getElementById('sPrio').textContent = d.priority;
-    document.getElementById('sContact').textContent = d.contactPref;
-    document.getElementById('sSubject').textContent = d.subject;
-    form.hidden = true;
-    done.hidden = false;
-    window.scrollTo(0, 0);
-    done.focus();
-  }
-
-  function resetForm() {
-    form.reset();
-    clearAllErrors();
-    hideAlert();
-    setCategory('');
-    syncChoice('priority');
-    syncChoice('contactPref');
-    prioHint.textContent = PRIORITY_HINTS.Medium;
-    updateCount();
-    done.hidden = true;
-    form.hidden = false;
-    window.scrollTo(0, 0);
-    form.elements.fullName.focus();
-  }
-
-  /* ---------- Events ---------- */
-  form.addEventListener('change', function (e) {
-    var t = e.target;
-    if (t.name === 'category') setCategory(t.value);
-    if (t.name === 'priority') { prioHint.textContent = PRIORITY_HINTS[t.value] || ''; syncChoice('priority'); }
-    if (t.name === 'contactPref') syncChoice('contactPref');
-    if (t.name) clearError(t.name);
-  });
-
-  form.addEventListener('input', function (e) {
-    if (e.target === desc) updateCount();
-    if (e.target.name) clearError(e.target.name);
-  });
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
+  function submitAll() {
     hideAlert();
     clearAllErrors();
-
     var data = collect();
-    var errors = validate(data);
-    var keys = Object.keys(errors);
-    if (keys.length) {
-      keys.forEach(function (k) { setError(k, errors[k]); });
+    var all = validate(data);
+    var bad = firstBadStep(all);
+    if (bad !== -1) {
+      if (bad !== current) showStep(bad, { focus: false });
+      var errs = stepErrors(bad, all);
+      var keys = Object.keys(errs);
+      keys.forEach(function (k) { setError(k, errs[k]); });
       showAlert(keys.length === 1
-        ? 'One field needs attention before you can submit.'
-        : keys.length + ' fields need attention before you can submit.');
+        ? 'One thing needs attention before you can submit.'
+        : keys.length + ' things need attention before you can submit.');
       focusField(keys[0]);
       return;
     }
@@ -842,17 +1811,140 @@
         showAlert('Your query wasn’t submitted. ' + msg + ' Check your connection and submit again.');
       })
       .then(function () { setBusy(false); });
+  }
+
+  function showDone(ticketId, d) {
+    $('ticketId').textContent = ticketId || 'Received';
+    var meta = $('ticketMeta');
+    meta.textContent = '';
+    var enq = d.requestType === 'New Enquiry';
+    var cp = COPY[d.requestType] || COPY['Support'];
+    meta.appendChild(pill(d.category, CAT_VARS[d.category] || '--muted'));
+    meta.appendChild(enq ? pill('New requirement', '--accent') : pill(d.priority + ' priority', PRIORITY_VARS[d.priority] || '--muted'));
+    $('doneTitle').textContent = cp.doneTitle;
+    $('ticketLabel').textContent = cp.ticketLabel;
+    $('next2b').textContent = cp.next2b;
+    $('next2s').textContent = cp.next2s;
+    $('next3b').textContent = cp.next3b;
+    $('sPrioLabel').textContent = enq ? 'Timeline' : 'Priority';
+    $('sName').textContent = d.fullName;
+    $('sTime').textContent = new Date().toLocaleString(undefined, {
+      day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+    });
+    $('sCat').textContent = d.category;
+    $('sIssue').textContent = d.issueType;
+    $('sPrio').textContent = enq ? (d.timeline || 'Not given') : d.priority;
+    $('sContact').textContent = d.contactPref;
+    $('sSubject').textContent = d.subject;
+    var first = d.fullName.split(' ')[0];
+    $('doneLine').textContent = 'Thank you, ' + first + '. ' + cp.thanks;
+    $('nextContact').textContent = 'We’ll contact you by ' +
+      (d.contactPref === 'WhatsApp' ? 'WhatsApp' : d.contactPref.toLowerCase()) + '.';
+    $('copyLabel').textContent = 'Copy ID';
+
+    Array.prototype.forEach.call(stepLis, function (li) {
+      li.classList.remove('is-current');
+      li.classList.add('is-done');
+      li.querySelector('button').disabled = true;
+    });
+    $('mbarTitle').textContent = cp.doneTitle;
+    $('mbarCount').textContent = 'Done';
+    Array.prototype.forEach.call($('mbarTrack').querySelectorAll('i'), function (b) { b.classList.add('on'); });
+    main.style.setProperty('--progress', '100%');
+
+    form.hidden = true;
+    done.hidden = false;
+    window.scrollTo(0, 0);
+    done.focus();
+  }
+
+  function resetForm() {
+    form.reset();
+    clearAllErrors();
+    hideAlert();
+    setCategory('');
+    setPath('');
+    syncChoice('budget');
+    syncChoice('timeline');
+    syncChoice('priority');
+    syncChoice('contactPref');
+    setPriorityHint('Medium');
+    updateCounts();
+    updateRail();
+    reached = 0;
+    done.hidden = true;
+    form.hidden = false;
+    showStep(0, { focus: false });
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- Events ---------- */
+  form.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.name === 'requestType') { setPath(t.value); clearError('issueType'); }
+    if (t.name === 'category') { setCategory(t.value); clearError('issueType'); }
+    if (t.name === 'budget' || t.name === 'timeline') syncChoice(t.name);
+    if (t.name === 'issueType') syncChoice('issueType');
+    if (t.name === 'priority') { setPriorityHint(t.value); syncChoice('priority'); }
+    if (t.name === 'contactPref') syncChoice('contactPref');
+    if (t.name) clearError(t.name);
+    updateRail();
+    maybeHideAlert();
   });
 
-  document.getElementById('againBtn').addEventListener('click', resetForm);
-  document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
+  form.addEventListener('input', function (e) {
+    if (e.target === desc || e.target === subj) updateCounts();
+    if (e.target.name) clearError(e.target.name);
+    updateRail();
+    maybeHideAlert();
+  });
+
+  // Enter (or the main button) moves forward; only the last step submits.
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (nextBtn.disabled) return;
+    if (current < LAST) tryAdvance();
+    else submitAll();
+  });
+
+  backBtn.addEventListener('click', function () { if (current > 0) showStep(current - 1); });
+
+  Array.prototype.forEach.call(stepLis, function (li) {
+    li.querySelector('button').addEventListener('click', function () {
+      var n = Number(li.getAttribute('data-step'));
+      if (n <= reached && n !== current) showStep(n);
+    });
+  });
+
+  Array.prototype.forEach.call(form.querySelectorAll('[data-goto]'), function (b) {
+    b.addEventListener('click', function () { showStep(Number(b.getAttribute('data-goto'))); });
+  });
+
+  $('copyBtn').addEventListener('click', function () {
+    var id = $('ticketId').textContent;
+    var ok = function () { $('copyLabel').textContent = 'Copied'; };
+    var fallback = function () {
+      var r = document.createRange();
+      r.selectNodeContents($('ticketId'));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { document.execCommand('copy'); ok(); } catch (err) { $('copyLabel').textContent = 'Selected'; }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(id).then(ok, fallback);
+    } else fallback();
+  });
+
+  $('againBtn').addEventListener('click', resetForm);
+  $('printBtn').addEventListener('click', function () { window.print(); });
 
   /* ---------- Init ---------- */
   setCategory('');
+  setPath('');
   syncChoice('priority');
   syncChoice('contactPref');
-  prioHint.textContent = PRIORITY_HINTS.Medium;
-  updateCount();
+  setPriorityHint('Medium');
+  updateCounts();
+  showStep(0, { focus: false, noScroll: true });
 })();
 </script>
 </body>
