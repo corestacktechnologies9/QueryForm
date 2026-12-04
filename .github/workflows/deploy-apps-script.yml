@@ -50,8 +50,14 @@ jobs:
             echo "::error::Add the CLASPRC_JSON and SCRIPT_ID secrets first (see README, 'Automatic deploy')."
             exit 1
           fi
-          printf '%s' "$CLASPRC_JSON" > "$HOME/.clasprc.json"
+          # Copying from a terminal can break long lines; JSON never needs
+          # line breaks, so drop them before saving.
+          printf '%s' "$CLASPRC_JSON" | tr -d '\r\n' > "$HOME/.clasprc.json"
           chmod 600 "$HOME/.clasprc.json"
+          if ! jq -e 'type == "object"' "$HOME/.clasprc.json" > /dev/null 2>&1; then
+            echo "::error::CLASPRC_JSON is not the full text of ~/.clasprc.json. Run 'cat ~/.clasprc.json' again and paste all of it into the secret."
+            exit 1
+          fi
 
       - name: Fetch the current Apps Script project
         # Pulling first keeps the project's own settings (appsscript.json:
