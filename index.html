@@ -1349,11 +1349,12 @@
   'use strict';
 
   /* ------------------------------------------------------------------
-   * Only needed if you host this page OUTSIDE Apps Script (for example
-   * on your own website). Paste the Web App URL that ends in /exec.
-   * Leave it empty when the page is served by the Apps Script web app.
+   * Where the form sends entries when this page is NOT served by Apps
+   * Script (GitHub Pages, your own website, or the file opened directly).
+   * Inside the Apps Script web app the page uses google.script.run instead.
+   * This is the public form link (Web App URL ending in /exec).
    * ------------------------------------------------------------------ */
-  var SCRIPT_URL = '';
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw6_wNW4PLYiIlgwWl432tWKkgv3hJGY21w8Hfe2S84I0l8n-5MoZ0zgTSBQOYMAPg/exec';
 
   var ISSUE_TYPES = {
     'Support': {
