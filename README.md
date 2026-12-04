@@ -35,6 +35,7 @@ Ticket ID | Submitted On | Full Name | Company / Organisation | Email | Phone | 
 ## Settings at the top of Code.gs (plain constants)
 - `SHEET_ID` — blank when the script is opened from the Sheet (Extensions → Apps Script).
 - `NOTIFY_EMAIL` — team alert for every query (blank = off).
+- Since 4 Dec 2026 `SHEET_ID`, `NOTIFY_EMAIL` and `SEND_CUSTOMER_ACK` can also be set in Apps Script → Project Settings → Script Properties (same names). Use that for real email addresses and Sheet IDs: this repository is public and its Code.gs is copied over the Apps Script one on every deploy.
 - `SEND_CUSTOMER_ACK` — email the customer their ticket ID (false = off; Gmail ≈ 100 mails/day).
 - `SCRIPT_URL` at the top of the script in Index.html — only when the page is hosted outside Apps Script (own website); paste the `/exec` URL.
 
@@ -50,3 +51,17 @@ Website: embed the `/exec` URL in an `<iframe>`, or host Index.html and set `SCR
 
 ## Checked (3 Dec)
 Both scripts pass a syntax check; page rendered on computer (light + dark) and phone with no errors; a full submission sends all fields and shows the ticket screen.
+
+## Automatic deploy (GitHub → Apps Script)
+`.github/workflows/deploy-apps-script.yml` runs on every change to `Code.gs` or `index.html` on `main` (or by hand: Actions → Deploy to Apps Script → Run workflow). It uses clasp to fetch the Apps Script project, replaces `Code.gs` and `Index` with the repository's files (other files and `appsscript.json` settings are kept), pushes, then updates the existing web app deployment, so the `/exec` link stays the same.
+
+One-time setup:
+1. Turn on the Apps Script API: https://script.google.com/home/usersettings → Google Apps Script API → On.
+2. Sign clasp in to Google: open https://shell.cloud.google.com, run `npx @google/clasp@3.4.1 login --no-localhost`, open the link, allow access, then copy the address of the page that fails to load (starts with `http://localhost:8888`) and paste it into the shell. Run `cat ~/.clasprc.json` and copy all of it.
+3. GitHub repo → Settings → Secrets and variables → Actions → New repository secret:
+   - `CLASPRC_JSON` = the text from step 2
+   - `SCRIPT_ID` = Apps Script → Project Settings → IDs → Script ID
+   - `DEPLOYMENT_ID` = Apps Script → Deploy → Manage deployments → the web app's Deployment ID
+4. Move any real `NOTIFY_EMAIL` / `SHEET_ID` from Code.gs in Apps Script into Script Properties before the first run.
+
+Each deploy adds one Apps Script version (Google allows 200; old ones can be deleted under Project history).

@@ -1,0 +1,83 @@
+# Copies Code.gs and index.html into the Google Apps Script project every time
+# main changes, then updates the live web app so the /exec link shows it.
+#
+# Needs three repository secrets (Settings → Secrets and variables → Actions):
+#   CLASPRC_JSON   contents of ~/.clasprc.json after `clasp login` (Google sign-in)
+#   SCRIPT_ID      Apps Script → Project Settings → IDs → Script ID
+#   DEPLOYMENT_ID  Apps Script → Deploy → Manage deployments → Deployment ID
+#                  (optional: without it the code is copied but not made live)
+#
+# This repository is public: never put these values in a file.
+
+name: Deploy to Apps Script
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Code.gs
+      - index.html
+      - .github/workflows/deploy-apps-script.yml
+  workflow_dispatch:
+
+concurrency:
+  group: apps-script-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLASP: npx --yes @google/clasp@3.4.1
+      SCRIPT_ID: ${{ secrets.SCRIPT_ID }}
+      DEPLOYMENT_ID: ${{ secrets.DEPLOYMENT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check secrets
+        env:
+          CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+        run: |
+          if [ -z "$CLASPRC_JSON" ] || [ -z "$SCRIPT_ID" ]; then
+            echo "::error::Add the CLASPRC_JSON and SCRIPT_ID secrets first (see README, 'Automatic deploy')."
+            exit 1
+          fi
+          printf '%s' "$CLASPRC_JSON" > "$HOME/.clasprc.json"
+          chmod 600 "$HOME/.clasprc.json"
+
+      - name: Fetch the current Apps Script project
+        # Pulling first keeps the project's own settings (appsscript.json:
+        # time zone, web app access) and any extra files made in the editor.
+        run: |
+          mkdir build
+          jq -n --arg id "$SCRIPT_ID" \
+            '{scriptId: $id, rootDir: "build", scriptExtensions: [".gs", ".js"], htmlExtensions: [".html"]}' > .clasp.json
+          $CLASP pull
+          echo "Files in Apps Script now:"; ls -1 build
+
+      - name: Replace the form files
+        # Apps Script must call the page "Index" (Code.gs serves 'Index').
+        run: |
+          rm -f build/Code.gs build/Code.js build/Index.html build/index.html
+          cp Code.gs build/Code.gs
+          cp index.html build/Index.html
+          ls -1 build
+
+      - name: Push to Apps Script
+        run: $CLASP push --force
+
+      - name: Update the live web app
+        if: env.DEPLOYMENT_ID != ''
+        run: $CLASP update-deployment "$DEPLOYMENT_ID" --description "GitHub ${GITHUB_SHA::7}"
+
+      - name: Remove credentials
+        if: always()
+        run: rm -f "$HOME/.clasprc.json" .clasp.json

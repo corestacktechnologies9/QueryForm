@@ -31,6 +31,25 @@ var CONFIG = {
   SEND_CUSTOMER_ACK: false
 };
 
+/*
+ * Private settings: this code is published on GitHub and copied into Apps
+ * Script automatically, so don't type email addresses or Sheet IDs above.
+ * Put them in Apps Script → Project Settings (gear icon) → Script Properties
+ * instead, using the same names: NOTIFY_EMAIL, SHEET_ID, SEND_CUSTOMER_ACK
+ * (true/false). A Script Property always wins over the value above.
+ */
+(function applyScriptProperties_() {
+  try {
+    var p = PropertiesService.getScriptProperties();
+    ['SHEET_ID', 'NOTIFY_EMAIL', 'SEND_CUSTOMER_ACK'].forEach(function (key) {
+      var v = p.getProperty(key);
+      if (v === null || v === '') return;
+      v = String(v).trim();
+      CONFIG[key] = (key === 'SEND_CUSTOMER_ACK') ? /^(true|yes|1)$/i.test(v) : v;
+    });
+  } catch (e) { /* properties unavailable (e.g. no authorisation yet): keep defaults */ }
+})();
+
 var REQUEST_TYPES = ['New Enquiry', 'Support'];
 var CATEGORIES    = ['Software Development', 'Software', 'Hardware', 'Networking'];
 var PRIORITIES    = ['Low', 'Medium', 'High', 'Critical'];
